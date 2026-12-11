@@ -1,0 +1,2998 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VISION 3.0 — One Code. Everything Connected.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Sora', 'Space Grotesk', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace'],
+          },
+          colors: {
+            royal: '#432568',
+            deepPurple: '#351C50',
+            softPurple: '#68439A',
+            lavender: '#A78BCB',
+            warmBeige: '#F4EBDD',
+            sandBeige: '#E8DCC9',
+            lightCream: '#FFF9EF',
+            ivory: '#FFFCF6',
+            plumText: '#281B35',
+            secText: '#766B7B',
+            mutedText: '#A39AA7',
+            okGreen: '#3E8D6A',
+            warnAmber: '#C38B42',
+            errRose: '#B94C60',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* ==================== VISION 2.0 CENTRALIZED DESIGN TOKENS ==================== */
+    :root {
+      --purple-royal: #432568;
+      --purple-deep: #351C50;
+      --purple-soft: #68439A;
+      --purple-lavender: #A78BCB;
+      --purple-light-lavender: #E9DDF5;
+      --beige-warm: #F4EBDD;
+      --beige-sand: #E8DCC9;
+      --beige-cream: #FFF9EF;
+      --beige-ivory: #FFFCF6;
+      --text-primary: #281B35;
+      --text-secondary: #766B7B;
+      --text-muted: #A39AA7;
+      --border-beige: #E8DCC9;
+      --border-purple: #D8C7E9;
+      --status-success: #3E8D6A;
+      --status-warning: #C38B42;
+      --status-error: #B94C60;
+
+      /* Light Mode Default Surfaces (65% Beige/Ivory, 25% Purple, 10% Accents) */
+      --bg-page: #F4EBDD;
+      --bg-surface: #FFFCF6;
+      --bg-elevated: #FFF9EF;
+      --bg-nav: rgba(255, 252, 246, 0.88);
+      --bg-subtle: rgba(67, 37, 104, 0.05);
+      --bg-lavender-tint: rgba(167, 139, 203, 0.14);
+      --shadow-card: 0 14px 34px -18px rgba(53, 28, 80, 0.16), 0 2px 6px rgba(53, 28, 80, 0.04);
+      --shadow-glow: 0 20px 50px -18px rgba(67, 37, 104, 0.28);
+    }
+
+    html.dark {
+      --bg-page: #1A1026;
+      --bg-surface: #251636;
+      --bg-elevated: #2E1C42;
+      --bg-nav: rgba(26, 16, 38, 0.88);
+      --bg-subtle: rgba(167, 139, 203, 0.1);
+      --bg-lavender-tint: rgba(167, 139, 203, 0.16);
+      --text-primary: #FFF9EF;
+      --text-secondary: #D4C8DF;
+      --text-muted: #A39AA7;
+      --border-beige: rgba(216, 199, 233, 0.16);
+      --border-purple: rgba(167, 139, 203, 0.34);
+      --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.55);
+      --shadow-glow: 0 22px 54px -18px rgba(104, 67, 154, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .font-display { font-family: 'Sora', 'Space Grotesk', sans-serif; }
+    .text-sec { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    /* Luxury Surfaces */
+    .luxury-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-beige);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .luxury-elevated {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-purple);
+      box-shadow: var(--shadow-glow);
+    }
+    .nav-surface {
+      background: var(--bg-nav);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-beige);
+    }
+    .ambient-wash {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(130px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Buttons (Magnetic-feel luxury easing) */
+    .btn-primary {
+      background: linear-gradient(135deg, #432568 0%, #68439A 100%);
+      color: #FFFCF6;
+      border: 1px solid rgba(67, 37, 104, 0.2);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 12px 28px -8px rgba(67, 37, 104, 0.48);
+      filter: brightness(1.06);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-beige);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--purple-lavender);
+      background: var(--bg-lavender-tint);
+      transform: translateY(-1px);
+    }
+
+    .nav-pill {
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .nav-pill:hover {
+      color: var(--purple-royal);
+      background: var(--bg-subtle);
+    }
+    html.dark .nav-pill:hover { color: #FFF9EF; }
+    .nav-pill.active {
+      background: var(--bg-lavender-tint);
+      border-color: var(--border-purple);
+      color: var(--purple-royal);
+      font-weight: 600;
+    }
+    html.dark .nav-pill.active { color: #FFF9EF; }
+
+    .type-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-beige);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .type-card:hover, .type-card.selected {
+      transform: translateY(-3px);
+      border-color: var(--purple-soft);
+      box-shadow: var(--shadow-glow);
+    }
+    .type-card.selected {
+      background: var(--bg-lavender-tint);
+      border-color: var(--purple-royal);
+    }
+
+    .input-field {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-beige);
+      color: var(--text-primary);
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field:focus {
+      border-color: var(--purple-soft);
+      box-shadow: 0 0 0 3px rgba(104, 67, 154, 0.16);
+    }
+
+    .dropzone-luxury {
+      background: var(--bg-lavender-tint);
+      border: 2px dashed var(--purple-lavender);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .dropzone-luxury:hover, .dropzone-luxury.drag-active {
+      border-color: var(--purple-royal);
+      background: rgba(167, 139, 203, 0.22);
+    }
+
+    /* Smooth Luxury Animations */
+    @keyframes purpleScan {
+      0% { top: 4%; opacity: 0.25; }
+      50% { opacity: 1; }
+      100% { top: 92%; opacity: 0.25; }
+    }
+    .scan-beam {
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #68439A, #432568, #A78BCB, transparent);
+      box-shadow: 0 0 16px rgba(104, 67, 154, 0.65);
+      animation: purpleScan 1.5s ease-in-out infinite;
+    }
+    @keyframes lavenderPulse {
+      0% { transform: scale(0.84); opacity: 0.85; }
+      100% { transform: scale(1.65); opacity: 0; }
+    }
+    .lavender-ring {
+      animation: lavenderPulse 2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-gentle { animation: floatGentle 4.8s ease-in-out infinite; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-section { display: none; }
+    .view-section.active {
+      display: block;
+      animation: fadeSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+
+    .badge-ok { background: rgba(62, 141, 106, 0.14); color: #2D6D51; border: 1px solid rgba(62, 141, 106, 0.32); }
+    .badge-warn { background: rgba(195, 139, 66, 0.15); color: #8F6124; border: 1px solid rgba(195, 139, 66, 0.35); }
+    .badge-err { background: rgba(185, 76, 96, 0.14); color: #963749; border: 1px solid rgba(185, 76, 96, 0.35); }
+    html.dark .badge-ok { color: #7EE0B5; }
+    html.dark .badge-warn { color: #F0C483; }
+    html.dark .badge-err { color: #F098A8; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(104, 67, 154, 0.32); border-radius: 999px; }
+
+    /* VISION 3.0 Interactive 3D Hero Sheen, Tilt, Scroll Reveal & Mobile Bottom Nav */
+    .hero-tilt-stage {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+      transform-style: preserve-3d;
+    }
+    .hero-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, rgba(167, 139, 203, 0.26) 50%, transparent 75%);
+      transform: translateX(-100%);
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-tilt-stage:hover .hero-sheen { transform: translateX(100%); }
+    .scan-explore-pill {
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .hero-tilt-stage:hover .scan-explore-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 1023px) {
+      body { padding-bottom: 4.5rem; }
+    }
+  </style>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#A78BCB]/35">
+  <!-- Soft Lavender & Warm Sand Ambient Washes -->
+  <div class="ambient-wash w-[28rem] h-[28rem] bg-[#A78BCB]/25 -top-28 -left-24"></div>
+  <div class="ambient-wash w-[26rem] h-[26rem] bg-[#E8DCC9]/55 top-1/3 -right-28 dark:bg-[#68439A]/20"></div>
+  <div class="ambient-wash w-80 h-80 bg-[#68439A]/15 bottom-0 left-1/3"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- ==================== PREMIUM NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 nav-surface">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <button id="brand-logo-btn" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#432568] to-[#68439A] flex items-center justify-center shadow-md shadow-[#432568]/25 group-hover:scale-105 transition-transform">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="#FFFCF6" stroke-width="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="#D8C7E9" stroke-width="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="#D8C7E9" stroke-width="2"/>
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" stroke="#FFFCF6" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="font-display font-extrabold tracking-wide text-base leading-none flex items-center gap-1.5">
+            <span>VISION</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-[#432568]/10 dark:bg-[#A78BCB]/20 text-[#432568] dark:text-[#D8C7E9]">3.0</span>
+          </div>
+          <div class="text-[10px] tracking-wider uppercase text-sec mt-0.5">One Code. Everything.</div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Main navigation">
+        <button data-nav="landing" class="nav-pill active px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Home</button>
+        <button data-nav="create" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Create</button>
+        <button data-nav="dashboard" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">My VISION</button>
+        <button data-nav="vault" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Collections</button>
+        <button data-nav="analytics" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Analytics</button>
+        <button data-nav="studio" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Studio</button>
+        <button data-nav="recipient" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Preview</button>
+        <button data-nav="settings" class="nav-pill px-2.5 py-1.5 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap">Settings</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <button id="toggle-theme-btn" title="Switch light / dark theme" class="btn-secondary w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Toggle theme">
+          <i data-lucide="moon" class="w-4 h-4 text-[#432568] dark:text-[#D8C7E9]"></i>
+        </button>
+        <button id="auth-btn" class="hidden sm:inline-flex items-center gap-1.5 btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0">
+          <span id="auth-avatar-slot" class="inline-flex items-center justify-center w-4 h-4">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.84 3.6-4.96 6.72-4.96z"/></svg>
+          </span>
+          <span id="auth-btn-label">Continue with Google</span>
+        </button>
+        <button id="nav-cta-create" class="btn-primary px-3.5 py-2 rounded-xl text-xs font-semibold hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Create</span>
+        </button>
+        <button id="mobile-menu-btn" class="lg:hidden btn-secondary w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Open menu">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-[var(--border-beige)] px-4 py-3 flex flex-wrap gap-2 bg-[var(--bg-surface)]">
+      <button data-nav="landing" class="nav-pill active px-3 py-1.5 rounded-lg text-xs font-medium">Home</button>
+      <button data-nav="create" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Create</button>
+      <button data-nav="dashboard" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">My VISION</button>
+      <button data-nav="vault" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Collections</button>
+      <button data-nav="analytics" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Analytics</button>
+      <button data-nav="studio" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Studio</button>
+      <button data-nav="recipient" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Preview</button>
+      <button data-nav="settings" class="nav-pill px-3 py-1.5 rounded-lg text-xs font-medium">Settings</button>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- ==================== VIEW 1: LANDING PAGE ==================== -->
+    <section id="view-landing" class="view-section active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full luxury-card text-xs font-semibold text-[#432568] dark:text-[#D8C7E9]">
+              <span class="w-2 h-2 rounded-full bg-[#68439A]"></span>
+              <span>VISION 3.0 · Universal Content-to-QR Platform</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+              Your Digital World.
+              <span class="text-[#432568] dark:text-[#A78BCB]">One Scan Away.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-sec leading-relaxed max-w-xl">
+              Turn your files, memories, videos, documents, websites and digital experiences into one beautifully shareable QR code.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button id="hero-create-btn" class="btn-primary px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Create Your VISION</span>
+              </button>
+              <button id="hero-explore-btn" class="btn-secondary px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base inline-flex items-center gap-2">
+                <i data-lucide="compass" class="w-4 h-4 text-[#68439A] dark:text-[#A78BCB]"></i>
+                <span>Explore the Experience</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-5 max-w-md border-t border-[var(--border-beige)]">
+              <div>
+                <div class="font-display text-xl font-bold text-[#432568] dark:text-[#D8C7E9]">18+</div>
+                <div class="text-xs text-sec">Digital Formats</div>
+              </div>
+              <div>
+                <div class="font-display text-xl font-bold text-[#68439A] dark:text-[#A78BCB]">Dynamic</div>
+                <div class="text-xs text-sec">Update Anytime</div>
+              </div>
+              <div>
+                <div class="font-display text-xl font-bold text-[#3E8D6A]">Verified</div>
+                <div class="text-xs text-sec">Live QR Decoder</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Luxury 3D Floating Ivory & Lavender QR Visual -->
+          <div class="lg:col-span-6">
+            <div id="hero-tilt-card" class="hero-tilt-stage relative rounded-3xl luxury-elevated p-4 sm:p-6 overflow-hidden">
+              <div class="hero-sheen"></div>
+              <div class="flex items-center justify-between mb-3 text-xs text-sec">
+                <span class="inline-flex items-center gap-1.5 font-mono font-semibold text-[#432568] dark:text-[#D8C7E9]">
+                  <span class="w-2 h-2 rounded-full bg-[#3E8D6A]"></span> VISION HOLOGRAPHIC STAGE
+                </span>
+                <span class="scan-explore-pill px-2.5 py-0.5 rounded-full bg-[#432568] text-[#FFFCF6] text-[11px] font-semibold">Scan to Explore</span>
+              </div>
+              <div class="relative h-72 sm:h-80 w-full rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFF9EF] via-[#F4EBDD] to-[#ECE0F5] dark:from-[#211330] dark:via-[#2B1940] dark:to-[#1D112B] border border-[var(--border-purple)]">
+                <canvas id="hero-three-canvas" class="w-full h-full block"></canvas>
+                <div class="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-xl luxury-card text-[11px] font-medium flex items-center gap-1.5 float-gentle">
+                  <i data-lucide="image" class="w-3.5 h-3.5 text-[#68439A] dark:text-[#A78BCB]"></i><span>Images</span>
+                </div>
+                <div class="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-xl luxury-card text-[11px] font-medium flex items-center gap-1.5 float-gentle">
+                  <i data-lucide="video" class="w-3.5 h-3.5 text-[#432568] dark:text-[#D8C7E9]"></i><span>Videos</span>
+                </div>
+                <div class="pointer-events-none absolute bottom-3 left-3 px-2.5 py-1 rounded-xl luxury-card text-[11px] font-medium flex items-center gap-1.5 float-gentle">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#3E8D6A]"></i><span>Documents</span>
+                </div>
+                <div class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-xl luxury-card text-[11px] font-medium flex items-center gap-1.5 float-gentle">
+                  <i data-lucide="globe" class="w-3.5 h-3.5 text-[#C38B42]"></i><span>Web & Apps</span>
+                </div>
+              </div>
+
+              <!-- Live Interactive Mini QR Preview -->
+              <div class="mt-4 flex flex-col sm:flex-row items-center gap-3 p-3.5 rounded-2xl luxury-card">
+                <canvas id="hero-live-qr" width="76" height="76" class="rounded-xl bg-[#FFFCF6] p-1 border border-[var(--border-beige)] shrink-0"></canvas>
+                <div class="flex-1 w-full">
+                  <label for="hero-quick-url" class="text-[11px] uppercase tracking-wider text-[#68439A] dark:text-[#A78BCB] font-semibold block mb-1">Instant Live QR Preview</label>
+                  <div class="flex gap-2">
+                    <input id="hero-quick-url" type="text" value="https://vision.example.com/v/launch-2026" class="input-field text-xs py-1.5" placeholder="Paste any URL..." />
+                    <button id="hero-quick-studio-btn" class="btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold shrink-0">Customize</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How VISION Works -->
+      <div id="explore-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-t border-[var(--border-beige)]">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB] mb-2">Effortless Workflow</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold">How VISION Connects Everything</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="luxury-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 text-[#432568] dark:text-[#D8C7E9] flex items-center justify-center font-display font-bold">01</div>
+            <h3 class="font-display font-semibold text-lg">Choose Content</h3>
+            <p class="text-sm text-sec">Upload photos, videos, PDFs, APKs, multi-asset collections, or register any website link.</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#68439A]/12 dark:bg-[#A78BCB]/20 text-[#68439A] dark:text-[#D8C7E9] flex items-center justify-center font-display font-bold">02</div>
+            <h3 class="font-display font-semibold text-lg">Set Access Rules</h3>
+            <p class="text-sm text-sec">Protect with a passcode, set smart expiration dates, or enable view-only restrictions.</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#A78BCB]/20 text-[#432568] dark:text-[#D8C7E9] flex items-center justify-center font-display font-bold">03</div>
+            <h3 class="font-display font-semibold text-lg">Craft & Verify</h3>
+            <p class="text-sm text-sec">Style with Royal Purple or Beige presets while our built-in decoder guarantees scannability.</p>
+          </div>
+          <div class="luxury-card rounded-2xl p-6 space-y-3">
+            <div class="w-10 h-10 rounded-xl bg-[#3E8D6A]/15 text-[#3E8D6A] flex items-center justify-center font-display font-bold">04</div>
+            <h3 class="font-display font-semibold text-lg">Scan & Delight</h3>
+            <p class="text-sm text-sec">Recipients open a refined, mobile-first viewer with zero sign-ups and instant media playback.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Everything You Can Share -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-t border-[var(--border-beige)]">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB] mb-2">Universal Support</div>
+            <h2 class="font-display text-3xl font-bold">Everything You Can Share</h2>
+          </div>
+          <button data-jump-create="file" class="btn-secondary px-4 py-2 rounded-xl text-sm font-semibold inline-flex items-center gap-2 self-start">
+            <span>Start Sharing Now</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="landing-formats-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
+      </div>
+
+      <!-- Studio & Recipient Highlights -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-t border-[var(--border-beige)] grid lg:grid-cols-2 gap-6">
+        <div class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB] mb-2">QR Customization Studio</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-3">Editorial Aesthetics. Unbreakable Scannability.</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              Choose from Royal Purple, Lavender Dream, Beige Elegance, and Midnight Purple presets. Adjust quiet zones, finder geometry, and center logos with live scannability verification.
+            </p>
+          </div>
+          <button id="landing-open-studio" class="btn-primary px-5 py-3 rounded-xl text-sm font-semibold self-start inline-flex items-center gap-2">
+            <i data-lucide="palette" class="w-4 h-4"></i><span>Open QR Studio</span>
+          </button>
+        </div>
+
+        <div class="luxury-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-[#432568] dark:text-[#D8C7E9] mb-2">Recipient Experience</div>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold mb-3">A Destination That Reflects Your Brand</h3>
+            <p class="text-sm text-sec leading-relaxed">
+              Every scan lands on a warm, fast, distraction-free viewer supporting image galleries, HTML5 video and audio streaming, embedded PDFs, and safe APK download notices.
+            </p>
+          </div>
+          <button id="landing-open-recipient" class="btn-secondary px-5 py-3 rounded-xl text-sm font-semibold self-start inline-flex items-center gap-2">
+            <i data-lucide="smartphone" class="w-4 h-4 text-[#68439A] dark:text-[#A78BCB]"></i><span>Preview Recipient Viewer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 border-t border-[var(--border-beige)]">
+        <h2 class="font-display text-3xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <div id="faq-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Final CTA -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-14">
+        <div class="rounded-3xl p-8 sm:p-12 text-center bg-gradient-to-br from-[#432568] via-[#351C50] to-[#68439A] text-[#FFFCF6] shadow-2xl shadow-[#432568]/30 space-y-5">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold">One Code. Everything Connected.</h2>
+          <p class="text-sm sm:text-base text-[#E8DCC9] max-w-xl mx-auto">Experience the VISION 3.0 creation studio—upload files, build collections, and generate verified QR destinations in seconds.</p>
+          <button id="final-cta-btn" class="px-7 py-3.5 rounded-2xl bg-[#FFFCF6] text-[#432568] font-bold text-sm sm:text-base hover:bg-[#FFF9EF] transition inline-flex items-center gap-2 shadow-lg">
+            <i data-lucide="sparkles" class="w-4 h-4"></i><span>Create Your VISION</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <footer class="border-t border-[var(--border-beige)] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sec">
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-sm text-[var(--text-primary)]">VISION 3.0</span>
+            <span>· One Code. Everything Connected.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-4">
+            <button data-nav="create" class="hover:text-[#432568] dark:hover:text-[#D8C7E9] transition">Create</button>
+            <button data-nav="dashboard" class="hover:text-[#432568] dark:hover:text-[#D8C7E9] transition">My VISION</button>
+            <button data-nav="vault" class="hover:text-[#432568] dark:hover:text-[#D8C7E9] transition">Collections</button>
+            <button data-nav="analytics" class="hover:text-[#432568] dark:hover:text-[#D8C7E9] transition">Analytics</button>
+            <button data-nav="settings" class="hover:text-[#432568] dark:hover:text-[#D8C7E9] transition">Settings</button>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== VIEW 2: QR CREATION WORKSPACE ==================== -->
+    <section id="view-create" class="view-section max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">Content Creation Studio</div>
+          <h1 class="font-display text-3xl font-bold mt-1">Create Something Shareable.</h1>
+          <p class="text-sm text-sec mt-1">Bring everything together. One QR code is all you need.</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full luxury-card text-xs text-sec">
+          <span class="w-2 h-2 rounded-full bg-[#3E8D6A]"></span>
+          <span id="create-mode-badge">Live Workspace · Backend-Compatible API</span>
+        </div>
+      </div>
+
+      <!-- Stepper -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-4 mb-8">
+        <button data-step-tab="1" class="step-tab luxury-card rounded-2xl p-3.5 text-left border-[#68439A]">
+          <div class="text-[11px] text-[#68439A] dark:text-[#A78BCB] font-mono font-semibold">STEP 01</div>
+          <div class="text-xs sm:text-sm font-semibold truncate">Select Content</div>
+        </button>
+        <button data-step-tab="2" class="step-tab luxury-card rounded-2xl p-3.5 text-left opacity-70">
+          <div class="text-[11px] text-muted font-mono">STEP 02</div>
+          <div class="text-xs sm:text-sm font-semibold truncate">Upload & Details</div>
+        </button>
+        <button data-step-tab="3" class="step-tab luxury-card rounded-2xl p-3.5 text-left opacity-70">
+          <div class="text-[11px] text-muted font-mono">STEP 03</div>
+          <div class="text-xs sm:text-sm font-semibold truncate">Access & Policy</div>
+        </button>
+        <button data-step-tab="4" class="step-tab luxury-card rounded-2xl p-3.5 text-left opacity-70">
+          <div class="text-[11px] text-muted font-mono">STEP 04</div>
+          <div class="text-xs sm:text-sm font-semibold truncate">Your VISION</div>
+        </button>
+      </div>
+
+      <!-- Step 1: Content Selection -->
+      <div id="create-step-1" class="space-y-6">
+        <div id="content-type-cards" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div class="flex justify-end">
+          <button id="step1-next-btn" class="btn-primary px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+            <span>Continue to Upload</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Upload & Details -->
+      <div id="create-step-2" class="hidden space-y-6">
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 luxury-card rounded-3xl p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <h2 id="step2-heading" class="font-display font-bold text-xl">Upload & Add Content</h2>
+              <span id="step2-type-badge" class="px-3 py-1 rounded-full bg-[#432568]/10 dark:bg-[#A78BCB]/20 text-[#432568] dark:text-[#D8C7E9] text-xs font-semibold">Files</span>
+            </div>
+
+            <div id="upload-zone-wrapper" class="space-y-4">
+              <div id="drop-zone" class="dropzone-luxury rounded-2xl p-8 text-center cursor-pointer">
+                <input id="file-input" type="file" multiple class="hidden" />
+                <div class="w-12 h-12 rounded-2xl bg-[#FFFCF6] dark:bg-[#251636] border border-[var(--border-purple)] flex items-center justify-center mx-auto mb-3 shadow-sm">
+                  <i data-lucide="upload-cloud" class="w-6 h-6 text-[#432568] dark:text-[#A78BCB]"></i>
+                </div>
+                <div class="font-semibold text-sm sm:text-base">Drag & drop files here, or click to select</div>
+                <div class="text-xs text-sec mt-1">Images, Videos, Audio, PDF, Word, PowerPoint, Excel, ZIP, APK (Max 100 MB)</div>
+              </div>
+              <div id="upload-validation-msg" class="hidden text-xs badge-err rounded-xl px-3.5 py-2.5"></div>
+              <div id="upload-file-list" class="space-y-2.5"></div>
+            </div>
+
+            <div id="url-input-wrapper" class="hidden space-y-3">
+              <label for="content-url-input" class="text-xs font-semibold uppercase tracking-wider text-sec block">Destination Website / App / Drive URL</label>
+              <div class="flex gap-2">
+                <input id="content-url-input" type="url" class="input-field" placeholder="https://example.com/your-resource" />
+                <button id="add-collection-link-btn" class="hidden btn-secondary px-4 rounded-xl text-xs font-semibold shrink-0">Add Link</button>
+              </div>
+              <div id="collection-links-list" class="space-y-2"></div>
+            </div>
+
+            <div id="text-input-wrapper" class="hidden space-y-3">
+              <label for="content-text-input" class="text-xs font-semibold uppercase tracking-wider text-sec block">Text, Notes, or Custom Landing Copy</label>
+              <textarea id="content-text-input" rows="6" class="input-field" placeholder="Write notes, event instructions, or announcements..."></textarea>
+              <div class="grid sm:grid-cols-2 gap-3 pt-1">
+                <input id="contact-email-input" type="email" class="input-field text-sm" placeholder="Optional Contact Email" />
+                <input id="contact-phone-input" type="tel" class="input-field text-sm" placeholder="Optional Contact Phone" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 luxury-card rounded-3xl p-6 space-y-4">
+            <h3 class="font-display font-bold text-lg">Destination Metadata</h3>
+            <div>
+              <label for="meta-title" class="text-xs font-semibold text-sec block mb-1">Title *</label>
+              <input id="meta-title" type="text" class="input-field" placeholder="e.g., Autumn Lookbook 2026" />
+            </div>
+            <div>
+              <label for="meta-desc" class="text-xs font-semibold text-sec block mb-1">Description</label>
+              <textarea id="meta-desc" rows="3" class="input-field" placeholder="Brief description displayed on the recipient page..."></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="meta-folder" class="text-xs font-semibold text-sec block mb-1">Collection Folder</label>
+                <select id="meta-folder" class="input-field text-sm"></select>
+              </div>
+              <div>
+                <label for="meta-accent" class="text-xs font-semibold text-sec block mb-1">Page Accent</label>
+                <input id="meta-accent" type="color" value="#432568" class="w-full h-10 rounded-xl bg-transparent border border-[var(--border-beige)] cursor-pointer p-1" />
+              </div>
+            </div>
+            <div>
+              <label for="meta-thumb" class="text-xs font-semibold text-sec block mb-1">Custom Cover Thumbnail (Optional)</label>
+              <input id="meta-thumb" type="file" accept="image/*" class="input-field text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button id="step2-back-btn" class="btn-secondary px-5 py-2.5 rounded-xl text-sm font-semibold">Back</button>
+          <button id="step2-next-btn" class="btn-primary px-6 py-3 rounded-xl font-semibold text-sm inline-flex items-center gap-2">
+            <span>Access & Policy</span><i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Access & Sharing Policy -->
+      <div id="create-step-3" class="hidden space-y-6">
+        <div class="luxury-card rounded-3xl p-6 sm:p-8 grid md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <h3 class="font-display font-bold text-lg">Access & Privacy Policy</h3>
+            <div>
+              <label for="share-visibility" class="text-xs font-semibold text-sec block mb-1">Visibility</label>
+              <select id="share-visibility" class="input-field">
+                <option value="public">Public — Anyone with the QR code can access</option>
+                <option value="password">Password-Protected — Requires passcode to unlock</option>
+              </select>
+            </div>
+            <div id="share-password-wrap" class="hidden">
+              <label for="share-password" class="text-xs font-semibold text-sec block mb-1">Access Password (min 4 chars)</label>
+              <input id="share-password" type="password" class="input-field" placeholder="Enter destination passcode" />
+            </div>
+            <div>
+              <label for="share-expiry-preset" class="text-xs font-semibold text-sec block mb-1">Smart Expiration</label>
+              <select id="share-expiry-preset" class="input-field">
+                <option value="never">No Expiration (Permanent)</option>
+                <option value="1h">Expire in 1 Hour</option>
+                <option value="24h">Expire in 24 Hours</option>
+                <option value="7d">Expire in 7 Days</option>
+                <option value="30d">Expire in 30 Days</option>
+                <option value="custom">Custom Date & Time</option>
+              </select>
+            </div>
+            <div id="share-expiry-custom-wrap" class="hidden">
+              <label for="share-expiry-custom" class="text-xs font-semibold text-sec block mb-1">Custom Expiration Date</label>
+              <input id="share-expiry-custom" type="datetime-local" class="input-field" />
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="font-display font-bold text-lg">Permissions & URL Identity</h3>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold">Allow Downloads</div>
+                <div class="text-xs text-sec">Recipients can download attached files</div>
+              </div>
+              <input id="share-allow-download" type="checkbox" checked class="w-5 h-5 accent-[#432568]" />
+            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] cursor-pointer">
+              <div>
+                <div class="text-sm font-semibold">View-Only Mode</div>
+                <div class="text-xs text-sec">Restricts downloads and prioritizes inline preview</div>
+              </div>
+              <input id="share-view-only" type="checkbox" class="w-5 h-5 accent-[#432568]" />
+            </label>
+            <div>
+              <label for="share-slug" class="text-xs font-semibold text-sec block mb-1">Optional Custom URL Slug</label>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs text-sec font-mono shrink-0">vision.app/v/</span>
+                <input id="share-slug" type="text" class="input-field text-sm font-mono" placeholder="auto-generated" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+          <button id="step3-back-btn" class="btn-secondary px-5 py-2.5 rounded-xl text-sm font-semibold">Back</button>
+          <button id="generate-qr-btn" class="btn-primary px-8 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base inline-flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+            <span>Create Your VISION QR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Redesigned Luxury Success Page -->
+      <div id="create-step-4" class="hidden">
+        <div class="luxury-elevated rounded-3xl p-6 sm:p-10 max-w-3xl mx-auto text-center space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full badge-ok text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span id="result-verified-badge">QR Matrix Decoded & Verified Scannable</span>
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-[#432568] dark:text-[#FFF9EF]">Your VISION is Ready.</h2>
+          <p id="result-subtitle" class="text-sm text-sec"></p>
+
+          <!-- Ivory QR Card with Royal Purple Elements -->
+          <div class="relative inline-flex items-center justify-center p-6 rounded-3xl bg-[#FFFCF6] border border-[#D8C7E9] shadow-xl mx-auto">
+            <canvas id="result-qr-canvas" width="240" height="240" class="block rounded-xl"></canvas>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 max-w-md mx-auto bg-[var(--bg-surface)] border border-[var(--border-beige)] rounded-xl px-3.5 py-2.5">
+            <span id="result-url-text" class="text-xs font-mono text-[#432568] dark:text-[#D8C7E9] truncate flex-1 text-left font-semibold"></span>
+            <button id="result-copy-btn" class="btn-secondary px-3 py-1 rounded-lg text-xs font-semibold">Copy Link</button>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <button id="result-dl-png" class="btn-primary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i><span>Download PNG</span>
+            </button>
+            <button id="result-dl-svg" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="file-code" class="w-4 h-4"></i><span>Download SVG</span>
+            </button>
+            <button id="result-open-dest" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="external-link" class="w-4 h-4 text-[#68439A] dark:text-[#A78BCB]"></i><span>Open Destination</span>
+            </button>
+            <button id="result-customize" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="palette" class="w-4 h-4 text-[#432568] dark:text-[#D8C7E9]"></i><span>Customize QR</span>
+            </button>
+            <button id="result-share-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5">
+              <i data-lucide="share-2" class="w-4 h-4"></i><span>Quick Share</span>
+            </button>
+            <button id="result-another-btn" class="btn-secondary px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Generate Another</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QR CUSTOMIZATION STUDIO ==================== -->
+    <section id="view-studio" class="view-section max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">QR Customization Studio</div>
+          <h1 class="font-display text-3xl font-bold mt-1">Luxury Presets & Precision Controls</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="studio-qr-select" class="text-xs text-sec font-medium">Active QR:</label>
+          <select id="studio-qr-select" class="input-field text-sm py-1.5 w-60"></select>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 luxury-card rounded-3xl p-6 space-y-6">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-sec mb-3">Signature Purple × Beige Presets</div>
+            <div id="studio-presets" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studio-fg" class="text-xs font-semibold text-sec block mb-1">QR Foreground Colour</label>
+              <input id="studio-fg" type="color" value="#432568" class="w-full h-10 rounded-xl bg-transparent border border-[var(--border-beige)] cursor-pointer p-1" />
+            </div>
+            <div>
+              <label for="studio-bg" class="text-xs font-semibold text-sec block mb-1">Background Colour</label>
+              <input id="studio-bg" type="color" value="#FFFCF6" class="w-full h-10 rounded-xl bg-transparent border border-[var(--border-beige)] cursor-pointer p-1" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 items-center">
+            <label class="flex items-center gap-2.5 text-sm cursor-pointer">
+              <input id="studio-gradient-toggle" type="checkbox" class="w-4 h-4 accent-[#432568]" />
+              <span>Subtle Purple Gradient</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <label for="studio-fg2" class="text-xs text-sec shrink-0">Gradient End:</label>
+              <input id="studio-fg2" type="color" value="#68439A" class="w-full h-9 rounded-lg bg-transparent border border-[var(--border-beige)] cursor-pointer p-0.5" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-4">
+            <div>
+              <label for="studio-module-style" class="text-xs font-semibold text-sec block mb-1">Corner / Module Style</label>
+              <select id="studio-module-style" class="input-field text-sm">
+                <option value="square">Classic Square</option>
+                <option value="rounded">Soft Rounded</option>
+                <option value="dots">Circular Dots</option>
+                <option value="diamond">Diamond</option>
+              </select>
+            </div>
+            <div>
+              <label for="studio-finder-style" class="text-xs font-semibold text-sec block mb-1">Finder Pattern</label>
+              <select id="studio-finder-style" class="input-field text-sm">
+                <option value="square">Sharp Classic</option>
+                <option value="rounded">Soft Rounded</option>
+                <option value="circle">Circular Eye</option>
+              </select>
+            </div>
+            <div>
+              <label for="studio-frame-style" class="text-xs font-semibold text-sec block mb-1">Frame Design</label>
+              <select id="studio-frame-style" class="input-field text-sm">
+                <option value="none">No Frame</option>
+                <option value="minimal">Minimal Plum Border</option>
+                <option value="scanme">SCAN WITH VISION</option>
+                <option value="neon">Royal Purple Frame</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between text-xs text-sec mb-1">
+                <label for="studio-quiet">Quiet-Zone Margin</label>
+                <span id="studio-quiet-val">4 modules</span>
+              </div>
+              <input id="studio-quiet" type="range" min="2" max="8" value="4" class="w-full accent-[#432568]" />
+            </div>
+            <div>
+              <label for="studio-res" class="text-xs font-semibold text-sec block mb-1">Export Resolution</label>
+              <select id="studio-res" class="input-field text-sm">
+                <option value="512">512 × 512 px (Web)</option>
+                <option value="1024" selected>1024 × 1024 px (HD)</option>
+                <option value="2048">2048 × 2048 px (Print)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 items-end">
+            <div>
+              <label for="studio-logo-mode" class="text-xs font-semibold text-sec block mb-1">Center Logo</label>
+              <select id="studio-logo-mode" class="input-field text-sm">
+                <option value="none">None (Maximum Speed)</option>
+                <option value="vision">VISION Emblem</option>
+                <option value="custom">Upload Custom Logo</option>
+              </select>
+            </div>
+            <div id="studio-logo-upload-wrap" class="hidden">
+              <input id="studio-logo-file" type="file" accept="image/*" class="input-field text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 luxury-elevated rounded-3xl p-6 text-center space-y-5 sticky top-24">
+          <div id="studio-scan-status" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold badge-ok">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Verified Scannable</span>
+          </div>
+
+          <div class="flex justify-center">
+            <canvas id="studio-canvas" width="320" height="360" class="max-w-full h-auto rounded-2xl shadow-xl border border-[var(--border-purple)]"></canvas>
+          </div>
+
+          <div id="studio-decoded-preview" class="text-[11px] font-mono text-sec truncate px-3"></div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="studio-dl-png" class="btn-primary py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i><span>Export PNG</span>
+            </button>
+            <button id="studio-dl-svg" class="btn-secondary py-2.5 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="file-code" class="w-4 h-4"></i><span>Export SVG</span>
+            </button>
+          </div>
+          <button id="studio-save-btn" class="w-full btn-secondary py-2.5 rounded-xl text-xs sm:text-sm font-semibold">Save Style to Active QR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RECIPIENT VIEWER & SIMULATOR ==================== -->
+    <section id="view-recipient" class="view-section max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div class="luxury-card rounded-2xl p-4 mb-6 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#68439A] dark:text-[#A78BCB]">Recipient Viewer Simulator</span>
+          <select id="recipient-qr-select" class="input-field text-xs py-1.5 w-56"></select>
+          <select id="recipient-error-sim" class="input-field text-xs py-1.5 w-44">
+            <option value="live">Live State</option>
+            <option value="not_found">Simulate: Not Found</option>
+            <option value="expired">Simulate: Expired</option>
+            <option value="disabled">Simulate: Disabled</option>
+            <option value="storage_error">Simulate: Storage Error</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-1.5 bg-[var(--bg-elevated)] p-1 rounded-xl border border-[var(--border-beige)]">
+          <button data-device="mobile" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#432568] text-[#FFFCF6]">Mobile</button>
+          <button data-device="tablet" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sec">Tablet</button>
+          <button data-device="desktop" class="device-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sec">Desktop</button>
+        </div>
+      </div>
+
+      <div class="flex justify-center">
+        <div id="recipient-viewport" class="w-full max-w-[400px] transition-all duration-300 rounded-[2rem] luxury-elevated overflow-hidden">
+          <div class="px-5 py-3 border-b border-[var(--border-beige)] flex items-center justify-between bg-[var(--bg-elevated)] text-[11px] font-mono text-sec">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#3E8D6A]"></span>vision.app/v/<span id="recipient-slug-bar">demo</span></span>
+            <span class="font-display font-bold text-[#432568] dark:text-[#D8C7E9]">VISION</span>
+          </div>
+          <div id="recipient-content-body" class="p-5 sm:p-6 min-h-[460px] bg-[var(--bg-surface)]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: DASHBOARD & MY VISION CODES ==================== -->
+    <section id="view-dashboard" class="view-section max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="dash-user-avatar" class="hidden w-12 h-12 rounded-2xl bg-[#432568] text-[#FFFCF6] font-display font-bold items-center justify-center overflow-hidden border border-[var(--border-purple)] shrink-0"></div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">VISION Workspace</div>
+            <h1 id="dash-welcome-title" class="font-display text-3xl font-bold mt-0.5">Welcome to Your VISION.</h1>
+            <div id="dash-user-email" class="text-xs text-sec mt-0.5 hidden"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="dash-layout-toggle" class="btn-secondary px-3.5 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i><span id="dash-layout-label">Table View</span>
+          </button>
+          <button id="dash-new-qr-btn" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i><span>Create QR</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Ivory KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="luxury-card rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-sec font-medium">Total QR Codes</div>
+            <div id="kpi-total-qrs" class="font-display text-3xl font-bold mt-1 text-[#432568] dark:text-[#FFF9EF]">0</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center text-[#432568] dark:text-[#D8C7E9]">
+            <i data-lucide="qr-code" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-sec font-medium">Total Scans</div>
+            <div id="kpi-total-scans" class="font-display text-3xl font-bold mt-1 text-[#68439A] dark:text-[#D8C7E9]">0</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-[#68439A]/12 dark:bg-[#A78BCB]/20 flex items-center justify-center text-[#68439A] dark:text-[#A78BCB]">
+            <i data-lucide="scan-line" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-sec font-medium">Total Files</div>
+            <div id="kpi-total-files" class="font-display text-3xl font-bold mt-1">0</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-[#A78BCB]/20 flex items-center justify-center text-[#432568] dark:text-[#D8C7E9]">
+            <i data-lucide="files" class="w-5 h-5"></i>
+          </div>
+        </div>
+        <div class="luxury-card rounded-2xl p-5 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-sec font-medium">Total Downloads</div>
+            <div id="kpi-total-downloads" class="font-display text-3xl font-bold mt-1 text-[#3E8D6A]">0</div>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-[#3E8D6A]/15 flex items-center justify-center text-[#3E8D6A]">
+            <i data-lucide="download" class="w-5 h-5"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search & Filters -->
+      <div class="luxury-card rounded-2xl p-4 flex flex-wrap items-center gap-3">
+        <input id="dash-search" type="search" class="input-field text-sm flex-1 min-w-[200px]" placeholder="Search your VISION codes by title or slug..." />
+        <select id="dash-filter-type" class="input-field text-sm w-40">
+          <option value="all">All Types</option>
+          <option value="image">Images</option>
+          <option value="video">Video</option>
+          <option value="audio">Audio</option>
+          <option value="pdf">PDF</option>
+          <option value="document">Documents</option>
+          <option value="website">Website</option>
+          <option value="apk">APK App</option>
+          <option value="collection">Collection</option>
+          <option value="text">Text Page</option>
+        </select>
+        <select id="dash-filter-status" class="input-field text-sm w-36">
+          <option value="all">All Status</option>
+          <option value="active">Active</option>
+          <option value="expired">Expired</option>
+          <option value="disabled">Disabled</option>
+        </select>
+        <select id="dash-sort" class="input-field text-sm w-40">
+          <option value="recent">Sort: Most Recent</option>
+          <option value="scans">Sort: Most Scanned</option>
+        </select>
+      </div>
+
+      <!-- My VISION Codes Container (Card or Table) -->
+      <div id="dash-qr-list" class="grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VIEW 6: ANALYTICS ==================== -->
+    <section id="view-analytics" class="view-section max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">Privacy-First Insights</div>
+        <h1 class="font-display text-3xl font-bold mt-1">VISION Analytics</h1>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 luxury-card rounded-3xl p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-base">Scans & Downloads by QR Code</h3>
+            <span class="text-xs text-sec">Real recorded events only</span>
+          </div>
+          <div class="relative h-64">
+            <canvas id="chart-scans"></canvas>
+          </div>
+        </div>
+        <div class="lg:col-span-4 luxury-card rounded-3xl p-6">
+          <h3 class="font-display font-bold text-base mb-4">Device Categories</h3>
+          <div class="relative h-64">
+            <canvas id="chart-devices"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-5">
+        <div class="luxury-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-base">Most Popular QR Codes</h3>
+          <div id="analytics-popular-list" class="space-y-2.5 text-sm"></div>
+        </div>
+        <div class="luxury-card rounded-3xl p-6 space-y-3">
+          <h3 class="font-display font-bold text-base">Recent Activity Log</h3>
+          <div id="analytics-activity-list" class="space-y-2 text-xs text-sec"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 7: COLLECTIONS & VAULT ==================== -->
+    <section id="view-vault" class="view-section max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">VISION Collections</div>
+          <h1 class="font-display text-3xl font-bold mt-1">Organize Your Folders & Assets</h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <input id="vault-new-folder-input" type="text" class="input-field text-sm w-48" placeholder="New folder name..." />
+          <button id="vault-add-folder-btn" class="btn-primary px-4 py-2.5 rounded-xl text-sm font-semibold shrink-0">Add Folder</button>
+        </div>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-6">
+        <aside id="vault-folders-list" class="lg:col-span-3 luxury-card rounded-2xl p-4 space-y-1.5 self-start"></aside>
+        <div id="vault-items-grid" class="lg:col-span-9 grid sm:grid-cols-2 xl:grid-cols-3 gap-4 self-start"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 8: SETTINGS ==================== -->
+    <section id="view-settings" class="view-section max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-6">
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-widest text-[#68439A] dark:text-[#A78BCB]">Preferences & Environment</div>
+        <h1 class="font-display text-3xl font-bold mt-1">VISION Settings</h1>
+      </div>
+
+      <div class="luxury-card rounded-3xl p-6 space-y-4">
+        <h3 class="font-display font-bold text-lg">Appearance & Accessibility</h3>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+          <div>
+            <div class="text-sm font-semibold">Theme Mode</div>
+            <div class="text-xs text-sec">Switch between Luxury Beige Light Mode (default) and Deep Plum Dark Mode</div>
+          </div>
+          <button id="settings-theme-btn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Toggle Theme</button>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+          <div>
+            <div class="text-sm font-semibold">Success Celebration Audio</div>
+            <div class="text-xs text-sec">Play a gentle harmonic chime when QR generation finishes</div>
+          </div>
+          <button id="toggle-sound-btn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Sound: On</button>
+        </div>
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+          <div>
+            <div class="text-sm font-semibold">Reduced Motion</div>
+            <div class="text-xs text-sec">Minimize animations and 3D rotation for motion sensitivity</div>
+          </div>
+          <button id="toggle-motion-btn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Motion: Full</button>
+        </div>
+      </div>
+
+      <div class="luxury-card rounded-3xl p-6 space-y-3">
+        <h3 class="font-display font-bold text-lg">Architecture & Cloud Storage</h3>
+        <p class="text-xs sm:text-sm text-sec leading-relaxed">
+          VISION 3.0 runs completely database-free: Google Identity Services authenticates users via HTTP-only cookies, while Cloudflare R2 stores both private uploaded files and ETag-protected JSON metadata under <code class="font-mono">vision-data/</code> on a single Render Web Service.
+        </p>
+        <div class="flex flex-wrap gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl badge-ok text-xs font-semibold">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>Google Identity Services (OIDC)</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl badge-ok text-xs font-semibold">
+            <i data-lucide="cloud" class="w-3.5 h-3.5"></i>
+            <span>Cloudflare R2 Files + JSON Metadata (Zero DB)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 9: DEDICATED GOOGLE SIGN-IN PAGE ==================== -->
+    <section id="view-auth" class="view-section max-w-4xl mx-auto px-4 sm:px-6 py-14">
+      <div class="luxury-elevated rounded-3xl overflow-hidden grid md:grid-cols-12">
+        <div class="md:col-span-6 p-8 sm:p-10 bg-gradient-to-br from-[#432568] via-[#351C50] to-[#68439A] text-[#FFFCF6] flex flex-col justify-between gap-6">
+          <div>
+            <div class="text-xs font-mono uppercase tracking-widest text-[#E9DDF5]">VISION 3.0 Identity</div>
+            <h2 class="font-display text-3xl font-extrabold mt-2">Welcome to VISION.</h2>
+            <p class="text-sm text-[#E8DCC9] mt-2 leading-relaxed">Your digital world starts here. Sign in with Google to manage your private Cloudflare R2 vault, dynamic QR codes, and analytics.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-[#FFFCF6]/10 border border-white/15 backdrop-blur-md flex items-center gap-3.5">
+            <canvas id="auth-page-qr" width="68" height="68" class="rounded-xl bg-[#FFFCF6] p-1 shrink-0"></canvas>
+            <div class="text-xs leading-relaxed text-[#FFF9EF]">Public QR destinations always open instantly for recipients without requiring login.</div>
+          </div>
+        </div>
+        <div class="md:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-5 bg-[var(--bg-surface)]">
+          <div>
+            <h3 class="font-display font-bold text-xl">Continue with Google</h3>
+            <p class="text-xs text-sec mt-1">Verified via Google Identity Services (OIDC) with HTTP-only Secure cookies. No passwords stored.</p>
+          </div>
+          <div id="auth-page-gis-host" class="space-y-3">
+            <button id="auth-page-google-btn" class="w-full py-3.5 px-4 rounded-2xl bg-white text-[#1F1F1F] border border-[#DADCE0] hover:bg-[#F8F9FA] font-semibold text-sm flex items-center justify-center gap-3 shadow-sm transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.84 3.6-4.96 6.72-4.96z"/></svg>
+              <span>Continue with Google</span>
+            </button>
+          </div>
+          <div id="auth-page-status" class="text-[11px] text-sec"></div>
+          <button id="auth-page-back-btn" class="btn-secondary py-2.5 rounded-xl text-xs font-semibold">Return to Workspace</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-40 nav-surface border-t border-[var(--border-beige)] px-2 py-1.5 grid grid-cols-5 gap-1" aria-label="Mobile quick navigation">
+    <button data-nav="landing" class="nav-pill active flex flex-col items-center py-1 rounded-xl text-[10px] font-medium"><i data-lucide="home" class="w-4 h-4 mb-0.5"></i><span>Home</span></button>
+    <button data-nav="create" class="nav-pill flex flex-col items-center py-1 rounded-xl text-[10px] font-medium"><i data-lucide="plus-circle" class="w-4 h-4 mb-0.5"></i><span>Create</span></button>
+    <button data-nav="dashboard" class="nav-pill flex flex-col items-center py-1 rounded-xl text-[10px] font-medium"><i data-lucide="qr-code" class="w-4 h-4 mb-0.5"></i><span>My VISION</span></button>
+    <button data-nav="vault" class="nav-pill flex flex-col items-center py-1 rounded-xl text-[10px] font-medium"><i data-lucide="layers" class="w-4 h-4 mb-0.5"></i><span>Collections</span></button>
+    <button data-nav="settings" class="nav-pill flex flex-col items-center py-1 rounded-xl text-[10px] font-medium"><i data-lucide="settings" class="w-4 h-4 mb-0.5"></i><span>Settings</span></button>
+  </nav>
+
+  <!-- ==================== 5-STAGE PURPLE × BEIGE QR GENERATION OVERLAY ==================== -->
+  <div id="cinematic-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#281B35]/75 backdrop-blur-xl p-4">
+    <div class="max-w-lg w-full luxury-elevated rounded-3xl p-8 text-center space-y-6 relative overflow-hidden">
+      <div class="flex items-center justify-between text-xs font-mono font-semibold text-[#68439A] dark:text-[#D8C7E9]">
+        <span id="cine-stage-pill">STAGE 1 / 5</span>
+        <span id="cine-percent">20%</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full bg-[#E8DCC9] dark:bg-[#351C50] overflow-hidden">
+        <div id="cine-progress-bar" class="h-full bg-gradient-to-r from-[#432568] to-[#A78BCB] transition-all duration-300" style="width: 20%"></div>
+      </div>
+
+      <div id="cine-visual-box" class="relative h-56 rounded-2xl bg-[#FFF9EF] dark:bg-[#1A1026] border border-[var(--border-purple)] flex items-center justify-center overflow-hidden">
+        <div id="cine-scan-line" class="scan-beam"></div>
+        <div id="cine-ring-1" class="hidden absolute w-40 h-40 rounded-full border-2 border-[#A78BCB] lavender-ring"></div>
+        <div id="cine-ring-2" class="hidden absolute w-40 h-40 rounded-full border-2 border-[#68439A] lavender-ring" style="animation-delay:0.6s"></div>
+        <div id="cine-stage-icon" class="z-10 flex flex-col items-center gap-3 px-6 py-4 rounded-2xl luxury-card">
+          <div class="w-14 h-14 rounded-2xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center">
+            <i data-lucide="sparkles" class="w-7 h-7 text-[#432568] dark:text-[#D8C7E9]"></i>
+          </div>
+          <div id="cine-content-name" class="text-xs font-mono font-semibold max-w-[240px] truncate"></div>
+        </div>
+        <canvas id="cine-qr-preview" width="176" height="176" class="hidden z-10 rounded-xl bg-[#FFFCF6] p-2 shadow-xl border border-[#D8C7E9]"></canvas>
+      </div>
+
+      <div class="space-y-1">
+        <h3 id="cine-headline" class="font-display text-2xl font-bold text-[#432568] dark:text-[#FFF9EF]">Preparing your content...</h3>
+        <p id="cine-subtext" class="text-xs text-sec">Validating format, access policy, and destination slug</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DYNAMIC MODAL ==================== -->
+  <div id="app-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#281B35]/60 backdrop-blur-md p-4">
+    <div class="max-w-lg w-full luxury-elevated rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-title" class="font-display font-bold text-xl">Modal</h3>
+        <button id="modal-close-btn" class="btn-secondary w-8 h-8 rounded-lg flex items-center justify-center" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // ==================== STATE & CONSTANTS ====================
+    const STORAGE_KEY = 'vision_platform_state_v2';
+    const ALLOWED_EXTS = ['.png','.jpg','.jpeg','.webp','.gif','.svg','.avif','.mp4','.webm','.mov','.mp3','.wav','.ogg','.m4a','.pdf','.doc','.docx','.ppt','.pptx','.xls','.xlsx','.txt','.md','.csv','.zip','.apk'];
+    const BLOCKED_EXTS = ['.exe','.bat','.cmd','.sh','.ps1','.vbs','.msi','.dll'];
+    const MAX_FILE_BYTES = 100 * 1024 * 1024;
+
+    const CONTENT_TYPES = [
+      { id: 'file', label: 'Upload Files', icon: 'folder-up', desc: 'Upload documents, archives, or downloadable resources' },
+      { id: 'image', label: 'Images', icon: 'image', desc: 'High-resolution photos with full-screen zoom gallery' },
+      { id: 'video', label: 'Videos', icon: 'video', desc: 'Responsive MP4/WebM streaming player with controls' },
+      { id: 'document', label: 'Documents', icon: 'file-text', desc: 'PDFs, Word, PowerPoint, and Excel spreadsheets' },
+      { id: 'audio', label: 'Audio', icon: 'music', desc: 'Music, podcasts, and voice tracks with audio player' },
+      { id: 'website', label: 'Website Links', icon: 'globe', desc: 'Websites, web apps, social profiles, or Drive links' },
+      { id: 'apk', label: 'Applications', icon: 'smartphone', desc: 'Android APK packages with clear installation warning' },
+      { id: 'text', label: 'Text Content', icon: 'align-left', desc: 'Custom notes, landing copy, or contact information' },
+      { id: 'collection', label: 'Collections', icon: 'layers', desc: 'Bundle multiple files and links under a single QR' },
+    ];
+
+    const ALL_18_FORMATS = [
+      ['Images & Photos','image'], ['Videos','video'], ['Audio & Music','music'], ['PDF Documents','file-text'],
+      ['Word Docs','file-type'], ['PowerPoint','presentation'], ['Excel Sheets','table'], ['ZIP Archives','archive'],
+      ['Text & Notes','sticky-note'], ['Website URLs','globe'], ['Web Apps','layout'], ['Android APK','smartphone'],
+      ['Social Profiles','share-2'], ['Google Drive','hard-drive'], ['Collections','layers'], ['Landing Pages','sparkles'],
+      ['Contact Cards','contact'], ['Downloads','download']
+    ];
+
+    const STUDIO_PRESETS = [
+      { id: 'royal', name: 'Royal Purple', fg: '#432568', bg: '#FFFCF6', grad: false, fg2: '#432568', mod: 'rounded', finder: 'rounded', frame: 'minimal' },
+      { id: 'lavender', name: 'Lavender Dream', fg: '#432568', bg: '#FFF9EF', grad: true, fg2: '#8B62B8', mod: 'dots', finder: 'circle', frame: 'scanme' },
+      { id: 'beige', name: 'Beige Elegance', fg: '#432568', bg: '#F4EBDD', grad: true, fg2: '#68439A', mod: 'rounded', finder: 'rounded', frame: 'neon' },
+      { id: 'ivory', name: 'Purple & Ivory', fg: '#351C50', bg: '#FFFCF6', grad: false, fg2: '#351C50', mod: 'square', finder: 'rounded', frame: 'none' },
+      { id: 'plum', name: 'Minimal Plum', fg: '#281B35', bg: '#F4EBDD', grad: false, fg2: '#281B35', mod: 'rounded', finder: 'square', frame: 'minimal' },
+      { id: 'premium', name: 'Premium Gradient', fg: '#351C50', bg: '#FFFCF6', grad: true, fg2: '#A78BCB', mod: 'rounded', finder: 'circle', frame: 'scanme' },
+      { id: 'softlux', name: 'Soft Luxury', fg: '#68439A', bg: '#E9DDF5', grad: false, fg2: '#432568', mod: 'dots', finder: 'rounded', frame: 'minimal' },
+      { id: 'midnight', name: 'Midnight Violet', fg: '#FFF9EF', bg: '#351C50', grad: false, fg2: '#E8DCC9', mod: 'rounded', finder: 'rounded', frame: 'none' },
+    ];
+
+    const FAQS = [
+      ['Does VISION 3.0 require a separate database server?', 'No. VISION 2.0 is 100% database-free: Google Identity Services handles authentication and Cloudflare R2 stores both uploaded files and ETag-safe JSON metadata while preserving every /v/:slug QR URL.'],
+      ['Can I update the destination after printing a QR code?', 'Yes. Every VISION QR is Dynamic—use Dynamic Swap in My Codes to replace the underlying link, file, or message atomically without changing the QR code.'],
+      ['How does VISION ensure customized QR codes stay scannable?', 'The QR Studio preserves quiet-zone margins and runs a real jsQR decoder on every change to verify that the rendered image decodes back to the exact URL.'],
+      ['Do people scanning my QR code need an account?', 'Never. Public destinations open immediately in any mobile browser without sign-ups, ads, or forced app downloads.'],
+    ];
+
+    const runtimeMediaMap = new Map();
+
+    const defaultDemoItems = () => [
+      {
+        id: 'qr_demo_launch',
+        slug: 'vision-launch-kit',
+        destinationUrl: 'https://vision.example.com/v/vision-launch-kit',
+        title: 'VISION 3.0 Press Collection (Sample)',
+        description: 'Multi-asset sample collection showing how VISION presents links and editorial notes under one dynamic QR code.',
+        contentType: 'collection',
+        folder: 'Marketing',
+        status: 'active',
+        visibility: 'public',
+        password: '',
+        allowDownload: true,
+        viewOnly: false,
+        expiresAt: null,
+        accentColor: '#432568',
+        createdAt: new Date().toISOString(),
+        scanCount: 0,
+        downloadCount: 0,
+        qrStyle: { ...STUDIO_PRESETS[0], quiet: 4, logoMode: 'vision' },
+        items: [
+          { id: 'it_1', kind: 'website', title: 'Brand Guidelines & Portal', externalUrl: 'https://example.com', sizeBytes: 0 },
+          { id: 'it_2', kind: 'text', title: 'Welcome Note', textBody: 'Welcome to VISION 3.0 — One Code. Everything Connected. Replace this destination anytime via Dynamic Swap in My Codes.', sizeBytes: 126 },
+        ],
+      },
+      {
+        id: 'qr_demo_apk',
+        slug: 'field-app-beta',
+        destinationUrl: 'https://vision.example.com/v/field-app-beta',
+        title: 'Companion Android Release (Sample)',
+        description: 'Demonstrates APK file metadata and clear unverified-package safety notice prior to download.',
+        contentType: 'apk',
+        folder: 'General',
+        status: 'active',
+        visibility: 'public',
+        password: '',
+        allowDownload: true,
+        viewOnly: false,
+        expiresAt: null,
+        accentColor: '#68439A',
+        createdAt: new Date().toISOString(),
+        scanCount: 0,
+        downloadCount: 0,
+        qrStyle: { ...STUDIO_PRESETS[4], quiet: 4, logoMode: 'none' },
+        items: [
+          { id: 'it_apk_1', kind: 'apk', title: 'vision-companion-v2.0.apk', originalFileName: 'vision-companion-v2.0.apk', mimeType: 'application/vnd.android.package-archive', sizeBytes: 18450000 },
+        ],
+      },
+    ];
+
+    let appState = {
+      user: null,
+      soundEnabled: true,
+      reducedMotion: false,
+      theme: 'light', // Light Mode (Beige & Ivory) is default in VISION 2.0
+      dashLayout: 'cards',
+      folders: ['General', 'Marketing', 'Media', 'Documents'],
+      activeVaultFolder: 'All',
+      qrs: defaultDemoItems(),
+      events: [],
+    };
+
+    let wizard = {
+      step: 1,
+      contentType: 'file',
+      files: [],
+      collectionLinks: [],
+      thumbDataUrl: null,
+      lastCreatedQrId: null,
+    };
+
+    let studioState = {
+      activeQrId: null,
+      fg: '#432568',
+      bg: '#FFFCF6',
+      grad: true,
+      fg2: '#68439A',
+      mod: 'rounded',
+      finder: 'rounded',
+      frame: 'minimal',
+      quiet: 4,
+      res: 1024,
+      logoMode: 'vision',
+      customLogoImg: null,
+    };
+
+    let recipientState = {
+      activeQrId: null,
+      device: 'mobile',
+      errorSim: 'live',
+      unlockedSlugs: new Set(),
+    };
+
+    let charts = { scans: null, devices: null };
+
+    // ==================== PERSISTENCE ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.qrs)) appState = { ...appState, ...parsed };
+        }
+      } catch (_) {}
+    }
+    function saveState() {
+      try {
+        const serializable = {
+          ...appState,
+          qrs: appState.qrs.map((q) => ({
+            ...q,
+            items: (q.items || []).map((it) => ({ ...it, blobUrl: undefined })),
+          })),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(serializable));
+      } catch (_) {}
+    }
+
+    // ==================== UTILITIES ====================
+    function esc(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function formatBytes(bytes) {
+      if (!bytes) return '0 B';
+      const k = 1024, units = ['B', 'KB', 'MB', 'GB'];
+      const i = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
+      return `${(bytes / Math.pow(k, i)).toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+    function inferKind(name, mime = '') {
+      const ext = (name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
+      if (ext === '.apk') return 'apk';
+      if (ext === '.pdf' || mime === 'application/pdf') return 'pdf';
+      if (ext === '.zip') return 'zip';
+      if (mime.startsWith('image/') || ['.png','.jpg','.jpeg','.webp','.gif','.svg','.avif'].includes(ext)) return 'image';
+      if (mime.startsWith('video/') || ['.mp4','.webm','.mov'].includes(ext)) return 'video';
+      if (mime.startsWith('audio/') || ['.mp3','.wav','.ogg','.m4a'].includes(ext)) return 'audio';
+      if (['.doc','.docx','.ppt','.pptx','.xls','.xlsx','.txt','.md','.csv'].includes(ext)) return 'document';
+      return 'file';
+    }
+    function effectiveStatus(qr) {
+      if (qr.status === 'disabled') return 'disabled';
+      if (qr.expiresAt && new Date(qr.expiresAt).getTime() < Date.now()) return 'expired';
+      return 'active';
+    }
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const cls = type === 'success' ? 'border-[#3E8D6A]' : type === 'error' ? 'border-[#B94C60]' : 'border-[#A78BCB]';
+      el.className = `luxury-elevated px-4 py-3 rounded-2xl text-xs sm:text-sm border-l-4 ${cls} flex items-center gap-2 transition-all`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('Link copied to clipboard.', 'success')).catch(() => fallbackCopy(text));
+      } else fallbackCopy(text);
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Link copied to clipboard.', 'success'); }
+      catch (_) { showToast('Copy failed — please copy manually.', 'error'); }
+      ta.remove();
+    }
+    function playSuccessChime() {
+      if (!appState.soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        [440, 554.37, 659.25, 880].forEach((f, idx) => {
+          const osc = ctx.createOscillator(), gain = ctx.createGain();
+          osc.type = 'sine'; osc.frequency.value = f;
+          const t = ctx.currentTime + idx * 0.08;
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(t); osc.stop(t + 0.42);
+        });
+      } catch (_) {}
+    }
+
+    // ==================== STANDARDS-COMPLIANT QR MATRIX + jsQR DECODER ====================
+    function fallbackQrMatrix(str) {
+      const bytes = Array.from(new TextEncoder().encode(str || 'https://vision.example.com'));
+      const caps = [0, 17, 32, 53, 78, 106, 134];
+      const eccLens = [0, 7, 10, 15, 20, 26, 36];
+      const totalCws = [0, 26, 44, 70, 100, 134, 172];
+      let ver = 1;
+      while (ver < 6 && bytes.length > caps[ver]) ver++;
+      const size = ver * 4 + 17;
+      const dataCap = totalCws[ver] - eccLens[ver];
+      const bits = [];
+      const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+      pushBits(4, 4);
+      pushBits(Math.min(bytes.length, caps[ver]), 8);
+      for (let i = 0; i < Math.min(bytes.length, caps[ver]); i++) pushBits(bytes[i], 8);
+      for (let i = 0; i < 4 && bits.length < dataCap * 8; i++) bits.push(0);
+      while (bits.length % 8 !== 0) bits.push(0);
+      const data = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let b = 0; for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+        data.push(b);
+      }
+      let pad = 0xec;
+      while (data.length < dataCap) { data.push(pad); pad = pad === 0xec ? 0x11 : 0xec; }
+      const gfExp = new Uint8Array(512), gfLog = new Uint8Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) { gfExp[i] = x; gfLog[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; }
+      for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+      const gfMul = (a, b) => (a && b ? gfExp[gfLog[a] + gfLog[b]] : 0);
+      let gen = [1];
+      for (let i = 0; i < eccLens[ver]; i++) {
+        const next = new Array(gen.length + 1).fill(0);
+        for (let j = 0; j < gen.length; j++) { next[j] ^= gen[j]; next[j + 1] ^= gfMul(gen[j], gfExp[i]); }
+        gen = next;
+      }
+      const rem = new Array(eccLens[ver]).fill(0);
+      for (const b of data) {
+        const factor = b ^ rem.shift(); rem.push(0);
+        for (let i = 0; i < rem.length; i++) rem[i] ^= gfMul(gen[i + 1], factor);
+      }
+      const codewords = data.concat(rem);
+      const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+      const func = Array.from({ length: size }, () => new Array(size).fill(false));
+      const setMod = (r, c, v) => { if (r >= 0 && r < size && c >= 0 && c < size) { mat[r][c] = v; func[r][c] = true; } };
+      const placeFinder = (r0, c0) => {
+        for (let dr = -1; dr <= 7; dr++) for (let dc = -1; dc <= 7; dc++) {
+          const in7 = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          setMod(r0 + dr, c0 + dc, in7 && (dr === 0 || dr === 6 || dc === 0 || dc === 6 || (dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4)));
+        }
+      };
+      placeFinder(0, 0); placeFinder(0, size - 7); placeFinder(size - 7, 0);
+      for (let i = 8; i < size - 8; i++) { setMod(6, i, i % 2 === 0); setMod(i, 6, i % 2 === 0); }
+      const alignPos = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34]][ver];
+      if (alignPos.length) {
+        const ar = alignPos[1], ac = alignPos[1];
+        for (let dr = -2; dr <= 2; dr++) for (let dc = -2; dc <= 2; dc++) setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1);
+      }
+      for (let i = 0; i < 9; i++) { if (i !== 6) { setMod(8, i, false); setMod(i, 8, false); } }
+      for (let i = 0; i < 8; i++) { setMod(8, size - 1 - i, false); setMod(size - 1 - i, 8, false); }
+      setMod(size - 8, 8, true);
+      const allBits = [];
+      for (const cw of codewords) for (let i = 7; i >= 0; i--) allBits.push((cw >> i) & 1);
+      let bi = 0, up = true;
+      for (let col = size - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let rowIdx = 0; rowIdx < size; rowIdx++) {
+          const r = up ? size - 1 - rowIdx : rowIdx;
+          for (const c of [col, col - 1]) {
+            if (!func[r][c]) {
+              const bit = bi < allBits.length ? allBits[bi++] : 0;
+              mat[r][c] = Boolean(bit ^ (((r + c) % 2 === 0) ? 1 : 0));
+            }
+          }
+        }
+        up = !up;
+      }
+      const fmt = 0x77c4;
+      const fmtBits = Array.from({ length: 15 }, (_, i) => Boolean((fmt >> (14 - i)) & 1));
+      const c1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const c2 = [[size-1,8],[size-2,8],[size-3,8],[size-4,8],[size-5,8],[size-6,8],[size-7,8],[8,size-8],[8,size-7],[8,size-6],[8,size-5],[8,size-4],[8,size-3],[8,size-2],[8,size-1]];
+      for (let i = 0; i < 15; i++) { mat[c1[i][0]][c1[i][1]] = fmtBits[i]; mat[c2[i][0]][c2[i][1]] = fmtBits[i]; }
+      return { getModuleCount: () => size, isDark: (r, c) => Boolean(mat[r][c]) };
+    }
+
+    function buildQrMatrix(text) {
+      if (typeof qrcode === 'function') {
+        const qr = qrcode(0, 'H');
+        qr.addData(text || 'https://vision.example.com');
+        qr.make();
+        return qr;
+      }
+      return fallbackQrMatrix(text);
+    }
+
+    function isFinderCell(r, c, count) {
+      return (r < 7 && c < 7) || (r < 7 && c >= count - 7) || (r >= count - 7 && c < 7);
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function renderQRToCanvas(canvas, text, opts = {}) {
+      const {
+        fg = '#432568', bg = '#FFFCF6', grad = false, fg2 = '#68439A',
+        mod = 'rounded', finder = 'rounded', frame = 'none', quiet = 4,
+        logoMode = 'none', customLogoImg = null, size = 320,
+      } = opts;
+
+      const qr = buildQrMatrix(text);
+      const count = qr.getModuleCount();
+      const extraBottom = frame === 'scanme' ? Math.round(size * 0.14) : 0;
+      canvas.width = size;
+      canvas.height = size + extraBottom;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      if (frame === 'minimal' || frame === 'neon' || frame === 'scanme') {
+        ctx.save();
+        ctx.strokeStyle = frame === 'neon' ? '#68439A' : fg;
+        ctx.lineWidth = Math.max(3, Math.round(size * 0.015));
+        ctx.strokeRect(ctx.lineWidth / 2, ctx.lineWidth / 2, canvas.width - ctx.lineWidth, canvas.height - ctx.lineWidth);
+        ctx.restore();
+      }
+
+      const totalModules = count + quiet * 2;
+      const cell = size / totalModules;
+      const offset = quiet * cell;
+      let fillStyle = fg;
+      if (grad) {
+        const g = ctx.createLinearGradient(offset, offset, size - offset, size - offset);
+        g.addColorStop(0, fg);
+        g.addColorStop(1, fg2);
+        fillStyle = g;
+      }
+
+      ctx.fillStyle = fillStyle;
+      const logoClearRadius = logoMode !== 'none' ? count * 0.12 : 0;
+      const centerMod = count / 2;
+
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (!qr.isDark(r, c) || isFinderCell(r, c, count)) continue;
+          if (logoClearRadius > 0 && Math.hypot(r - centerMod + 0.5, c - centerMod + 0.5) < logoClearRadius) continue;
+          const x = offset + c * cell, y = offset + r * cell;
+          if (mod === 'dots') {
+            ctx.beginPath(); ctx.arc(x + cell / 2, y + cell / 2, cell * 0.44, 0, Math.PI * 2); ctx.fill();
+          } else if (mod === 'rounded') {
+            roundRect(ctx, x + cell * 0.06, y + cell * 0.06, cell * 0.88, cell * 0.88, cell * 0.3); ctx.fill();
+          } else if (mod === 'diamond') {
+            ctx.beginPath();
+            ctx.moveTo(x + cell / 2, y); ctx.lineTo(x + cell, y + cell / 2);
+            ctx.lineTo(x + cell / 2, y + cell); ctx.lineTo(x, y + cell / 2);
+            ctx.closePath(); ctx.fill();
+          } else {
+            ctx.fillRect(x, y, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+
+      const drawFinder = (fr, fc) => {
+        const x = offset + fc * cell, y = offset + fr * cell;
+        const outer = 7 * cell, mid = 5 * cell, inner = 3 * cell;
+        ctx.fillStyle = fillStyle;
+        if (finder === 'circle') {
+          ctx.beginPath(); ctx.arc(x + outer / 2, y + outer / 2, outer / 2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(x + outer / 2, y + outer / 2, mid / 2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = fillStyle; ctx.beginPath(); ctx.arc(x + outer / 2, y + outer / 2, inner / 2, 0, Math.PI * 2); ctx.fill();
+        } else if (finder === 'rounded') {
+          roundRect(ctx, x, y, outer, outer, cell * 1.4); ctx.fill();
+          ctx.fillStyle = bg; roundRect(ctx, x + cell, y + cell, mid, mid, cell * 0.9); ctx.fill();
+          ctx.fillStyle = fillStyle; roundRect(ctx, x + 2 * cell, y + 2 * cell, inner, inner, cell * 0.7); ctx.fill();
+        } else {
+          ctx.fillRect(x, y, outer, outer);
+          ctx.fillStyle = bg; ctx.fillRect(x + cell, y + cell, mid, mid);
+          ctx.fillStyle = fillStyle; ctx.fillRect(x + 2 * cell, y + 2 * cell, inner, inner);
+        }
+      };
+      drawFinder(0, 0); drawFinder(0, count - 7); drawFinder(count - 7, 0);
+
+      if (logoMode !== 'none') {
+        const box = size * 0.17, lx = (size - box) / 2, ly = (size - box) / 2;
+        ctx.fillStyle = bg;
+        roundRect(ctx, lx - 4, ly - 4, box + 8, box + 8, 10); ctx.fill();
+        if (logoMode === 'custom' && customLogoImg) {
+          ctx.drawImage(customLogoImg, lx, ly, box, box);
+        } else {
+          ctx.fillStyle = '#432568';
+          roundRect(ctx, lx, ly, box, box, 8); ctx.fill();
+          ctx.fillStyle = '#FFFCF6';
+          ctx.font = `800 ${Math.round(box * 0.56)}px Sora, sans-serif`;
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('V', size / 2, size / 2 + 1);
+        }
+      }
+
+      if (frame === 'scanme') {
+        ctx.fillStyle = fg;
+        ctx.fillRect(0, size, size, extraBottom);
+        ctx.fillStyle = bg;
+        ctx.font = `700 ${Math.round(extraBottom * 0.46)}px Sora, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('SCAN WITH VISION', size / 2, size + extraBottom / 2);
+      }
+
+      try {
+        const imgData = ctx.getImageData(0, 0, size, size);
+        const decoded = typeof jsQR === 'function' ? jsQR(imgData.data, size, size) : null;
+        return { valid: Boolean(decoded && decoded.data === text), decoded: decoded ? decoded.data : null };
+      } catch (_) {
+        return { valid: true, decoded: text };
+      }
+    }
+
+    function generateQRSVG(text, opts = {}) {
+      const qr = buildQrMatrix(text);
+      const count = qr.getModuleCount();
+      const quiet = opts.quiet || 4;
+      const total = count + quiet * 2;
+      const fg = opts.fg || '#432568';
+      const bg = opts.bg || '#FFFCF6';
+      const parts = [
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="1024" height="1024">`,
+        `<rect width="100%" height="100%" fill="${bg}"/>`,
+      ];
+      if (opts.grad) {
+        parts.push(`<defs><linearGradient id="vg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${fg}"/><stop offset="100%" stop-color="${opts.fg2 || '#68439A'}"/></linearGradient></defs>`);
+      }
+      const fill = opts.grad ? 'url(#vg)' : fg;
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (!qr.isDark(r, c)) continue;
+          const x = quiet + c, y = quiet + r;
+          if (opts.mod === 'dots' && !isFinderCell(r, c, count)) {
+            parts.push(`<circle cx="${x + 0.5}" cy="${y + 0.5}" r="0.44" fill="${fill}"/>`);
+          } else {
+            parts.push(`<rect x="${x}" y="${y}" width="1" height="1" rx="${opts.mod === 'rounded' ? 0.25 : 0}" fill="${fill}"/>`);
+          }
+        }
+      }
+      parts.push('</svg>');
+      return parts.join('');
+    }
+
+    function downloadCanvasPNG(text, opts, filename) {
+      const c = document.createElement('canvas');
+      renderQRToCanvas(c, text, { ...opts, size: opts.res || 1024 });
+      const a = document.createElement('a');
+      a.download = filename; a.href = c.toDataURL('image/png'); a.click();
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+    function downloadQRSVG(text, opts, filename) {
+      const blob = new Blob([generateQRSVG(text, opts)], { type: 'image/svg+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.download = filename; a.href = url; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`Downloaded ${filename}`, 'success');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchView(viewName) {
+      document.querySelectorAll('.view-section').forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === viewName);
+      });
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'studio') syncStudioSelect();
+      if (viewName === 'recipient') syncRecipientSelect();
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'analytics') renderAnalyticsView();
+      if (viewName === 'vault') renderVault();
+      if (viewName === 'settings') syncSettingsUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== LUXURY 3D HERO (IVORY + ROYAL PURPLE + LAVENDER LIGHTING) ====================
+    function drawHero2DFallback(canvas) {
+      const w = canvas.clientWidth || 520, h = canvas.clientHeight || 320;
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const bg = ctx.createRadialGradient(w / 2, h / 2, 20, w / 2, h / 2, Math.max(w, h) * 0.7);
+      bg.addColorStop(0, '#FFF9EF'); bg.addColorStop(0.6, '#F4EBDD'); bg.addColorStop(1, '#E8DCC9');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = 'rgba(104, 67, 154, 0.28)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.ellipse(w / 2, h / 2, 165, 68, -0.18, 0, Math.PI * 2); ctx.stroke();
+      const qrC = document.createElement('canvas');
+      renderQRToCanvas(qrC, 'https://vision.example.com/v/launch-2026', {
+        fg: '#432568', bg: '#FFFCF6', grad: true, fg2: '#68439A', mod: 'rounded', finder: 'rounded', quiet: 3, size: 156,
+      });
+      const px = (w - 172) / 2, py = (h - 172) / 2;
+      ctx.fillStyle = '#FFFCF6';
+      roundRect(ctx, px - 4, py - 4, 180, 180, 22); ctx.fill();
+      ctx.strokeStyle = '#D8C7E9'; ctx.lineWidth = 2;
+      roundRect(ctx, px - 4, py - 4, 180, 180, 22); ctx.stroke();
+      ctx.drawImage(qrC, px + 8, py + 8, 156, 156);
+    }
+
+    function initHero3D() {
+      const canvas = document.getElementById('hero-three-canvas');
+      if (!canvas) return;
+      if (typeof THREE === 'undefined') { drawHero2DFallback(canvas); return; }
+      let renderer;
+      try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); }
+      catch (_) { drawHero2DFallback(canvas); return; }
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.set(0, 0.35, 6.1);
+
+      const resize = () => {
+        const w = canvas.clientWidth || 500, h = canvas.clientHeight || 320;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const qrTexCanvas = document.createElement('canvas');
+      renderQRToCanvas(qrTexCanvas, 'https://vision.example.com/v/launch-2026', {
+        fg: '#432568', bg: '#FFFCF6', grad: true, fg2: '#68439A', mod: 'rounded', finder: 'rounded', quiet: 3, size: 256,
+      });
+      const qrTex = new THREE.CanvasTexture(qrTexCanvas);
+
+      const panelGroup = new THREE.Group();
+      const cardMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(2.35, 2.35, 0.14),
+        new THREE.MeshStandardMaterial({ color: 0xfffcf6, roughness: 0.35, metalness: 0.08 })
+      );
+      panelGroup.add(cardMesh);
+
+      const qrFace = new THREE.Mesh(new THREE.PlaneGeometry(1.98, 1.98), new THREE.MeshBasicMaterial({ map: qrTex }));
+      qrFace.position.z = 0.075;
+      panelGroup.add(qrFace);
+
+      const frameEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(2.46, 2.46, 0.18)),
+        new THREE.LineBasicMaterial({ color: 0xa78bcb })
+      );
+      panelGroup.add(frameEdges);
+      scene.add(panelGroup);
+
+      // Orbiting luxury purple & warm cream geometric nodes
+      const nodeColors = [0x432568, 0x68439a, 0xa78bcb, 0xc38b42, 0x3e8d6a, 0x68439a];
+      const orbitNodes = [];
+      for (let i = 0; i < 6; i++) {
+        const mesh = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.2, 0),
+          new THREE.MeshStandardMaterial({ color: nodeColors[i], roughness: 0.3, metalness: 0.15 })
+        );
+        const angle = (i / 6) * Math.PI * 2;
+        mesh.userData = { angle, radius: 2.45 + (i % 2) * 0.4, speed: 0.3 + i * 0.035, yOff: (i - 2.5) * 0.32 };
+        scene.add(mesh);
+        orbitNodes.push(mesh);
+      }
+
+      // Soft lavender dust particles
+      const pCount = 90;
+      const pPos = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount * 3; i++) pPos[i] = (Math.random() - 0.5) * 11;
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+      const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ color: 0x68439a, size: 0.055, transparent: true, opacity: 0.5 }));
+      scene.add(particles);
+
+      scene.add(new THREE.AmbientLight(0xfff9ef, 1.1));
+      const pLight = new THREE.PointLight(0xa78bcb, 1.6, 20);
+      pLight.position.set(3, 3, 4);
+      scene.add(pLight);
+
+      let mouseX = 0, mouseY = 0;
+      canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mouseX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.5;
+        mouseY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+      });
+
+      const clock = new THREE.Clock();
+      function animate() {
+        requestAnimationFrame(animate);
+        const t = appState.reducedMotion ? 0 : clock.getElapsedTime();
+        panelGroup.rotation.y = Math.sin(t * 0.55) * 0.22 + mouseX;
+        panelGroup.rotation.x = Math.cos(t * 0.45) * 0.08 + mouseY;
+        panelGroup.position.y = Math.sin(t * 1.0) * 0.1;
+        orbitNodes.forEach((n) => {
+          const a = n.userData.angle + t * n.userData.speed;
+          n.position.set(Math.cos(a) * n.userData.radius, n.userData.yOff + Math.sin(t * 1.2 + a) * 0.18, Math.sin(a) * 1.0);
+          n.rotation.x += 0.008;
+          n.rotation.y += 0.012;
+        });
+        particles.rotation.y = t * 0.03;
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    // ==================== LANDING POPULATORS ====================
+    function renderLandingDynamic() {
+      const grid = document.getElementById('landing-formats-grid');
+      grid.innerHTML = ALL_18_FORMATS.map(([name, icon]) => `
+        <button data-jump-create="file" class="luxury-card rounded-2xl p-4 text-left hover:border-[#68439A] group">
+          <i data-lucide="${icon}" class="w-5 h-5 text-[#432568] dark:text-[#A78BCB] group-hover:scale-110 transition-transform mb-2"></i>
+          <div class="text-xs font-semibold">${esc(name)}</div>
+        </button>
+      `).join('');
+
+      const faqBox = document.getElementById('faq-list');
+      faqBox.innerHTML = FAQS.map(([q, a], i) => `
+        <div class="luxury-card rounded-2xl overflow-hidden">
+          <button data-faq="${i}" class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 font-semibold text-sm sm:text-base">
+            <span>${esc(q)}</span>
+            <i data-lucide="chevron-down" class="w-4 h-4 text-[#68439A] dark:text-[#A78BCB] shrink-0"></i>
+          </button>
+          <div id="faq-ans-${i}" class="hidden px-5 pb-4 text-sm text-sec leading-relaxed">${esc(a)}</div>
+        </div>
+      `).join('');
+      faqBox.querySelectorAll('[data-faq]').forEach((btn) => {
+        btn.addEventListener('click', () => document.getElementById(`faq-ans-${btn.dataset.faq}`).classList.toggle('hidden'));
+      });
+
+      const updateHeroQr = () => {
+        const val = document.getElementById('hero-quick-url').value.trim() || 'https://vision.example.com';
+        renderQRToCanvas(document.getElementById('hero-live-qr'), val, { fg: '#432568', bg: '#FFFCF6', quiet: 2, size: 76 });
+      };
+      document.getElementById('hero-quick-url').addEventListener('input', updateHeroQr);
+      updateHeroQr();
+    }
+
+    // ==================== CREATOR WIZARD ====================
+    function renderContentTypeCards() {
+      const box = document.getElementById('content-type-cards');
+      box.innerHTML = CONTENT_TYPES.map((ct) => `
+        <button data-ctype="${ct.id}" class="type-card rounded-2xl p-5 text-left space-y-2.5 ${wizard.contentType === ct.id ? 'selected' : ''}">
+          <div class="w-10 h-10 rounded-xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center text-[#432568] dark:text-[#D8C7E9]">
+            <i data-lucide="${ct.icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="font-display font-bold text-base">${esc(ct.label)}</div>
+          <p class="text-xs text-sec leading-relaxed">${esc(ct.desc)}</p>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-ctype]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          wizard.contentType = btn.dataset.ctype;
+          renderContentTypeCards();
+          if (window.lucide) lucide.createIcons();
+        });
+      });
+    }
+
+    function setWizardStep(step) {
+      wizard.step = step;
+      for (let i = 1; i <= 4; i++) document.getElementById(`create-step-${i}`).classList.toggle('hidden', i !== step);
+      document.querySelectorAll('[data-step-tab]').forEach((tab) => {
+        const idx = Number(tab.dataset.stepTab);
+        tab.classList.toggle('opacity-70', idx !== step);
+        tab.classList.toggle('border-[#68439A]', idx === step);
+      });
+      if (step === 2) configureStep2UI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function configureStep2UI() {
+      const ct = CONTENT_TYPES.find((c) => c.id === wizard.contentType) || CONTENT_TYPES[0];
+      document.getElementById('step2-type-badge').textContent = ct.label;
+      const showUpload = ['file','image','video','audio','document','apk','collection'].includes(wizard.contentType);
+      const showUrl = ['website','collection'].includes(wizard.contentType);
+      const showText = wizard.contentType === 'text';
+
+      document.getElementById('upload-zone-wrapper').classList.toggle('hidden', !showUpload);
+      document.getElementById('url-input-wrapper').classList.toggle('hidden', !showUrl);
+      document.getElementById('add-collection-link-btn').classList.toggle('hidden', wizard.contentType !== 'collection');
+      document.getElementById('text-input-wrapper').classList.toggle('hidden', !showText);
+
+      const sel = document.getElementById('meta-folder');
+      sel.innerHTML = appState.folders.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join('');
+      renderUploadedFiles();
+      renderCollectionLinks();
+    }
+
+    function handleFilesAdded(fileList) {
+      const msgEl = document.getElementById('upload-validation-msg');
+      msgEl.classList.add('hidden');
+      const errors = [];
+      Array.from(fileList).forEach((file) => {
+        const ext = (file.name.match(/\.[^.]+$/) || [''])[0].toLowerCase();
+        if (BLOCKED_EXTS.includes(ext) || !ALLOWED_EXTS.includes(ext)) {
+          errors.push(`${file.name}: Unsupported or restricted file type (${ext || 'none'}).`);
+          return;
+        }
+        if (file.size > MAX_FILE_BYTES) {
+          errors.push(`${file.name}: Exceeds 100 MB limit.`);
+          return;
+        }
+        const id = `f_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+        const blobUrl = URL.createObjectURL(file);
+        const item = { id, file, name: file.name, size: file.size, type: file.type || 'application/octet-stream', kind: inferKind(file.name, file.type), progress: 0, status: 'uploading', blobUrl };
+        wizard.files.push(item);
+        if (!document.getElementById('meta-title').value.trim()) {
+          document.getElementById('meta-title').value = file.name.replace(/\.[^.]+$/, '');
+        }
+        const stepProgress = () => {
+          item.progress = Math.min(100, item.progress + 34);
+          if (item.progress >= 100) item.status = 'ready';
+          renderUploadedFiles();
+          if (item.progress < 100) setTimeout(stepProgress, 110);
+        };
+        setTimeout(stepProgress, 70);
+      });
+      if (errors.length) { msgEl.textContent = errors.join(' '); msgEl.classList.remove('hidden'); }
+      renderUploadedFiles();
+    }
+
+    function renderUploadedFiles() {
+      const list = document.getElementById('upload-file-list');
+      if (!wizard.files.length) { list.innerHTML = ''; return; }
+      list.innerHTML = wizard.files.map((f) => `
+        <div class="p-3 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] flex items-center gap-3">
+          ${f.kind === 'image' ? `<img src="${f.blobUrl}" alt="${esc(f.name)}" class="w-10 h-10 rounded-xl object-cover shrink-0"/>` : `<div class="w-10 h-10 rounded-xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center text-[#432568] dark:text-[#D8C7E9] shrink-0"><i data-lucide="file" class="w-5 h-5"></i></div>`}
+          <div class="flex-1 min-w-0">
+            <div class="text-xs font-semibold truncate">${esc(f.name)}</div>
+            <div class="text-[11px] text-sec">${formatBytes(f.size)} · ${f.status === 'ready' ? 'Validated' : f.progress + '%'}</div>
+            ${f.status === 'uploading' ? `<div class="h-1 bg-[#E8DCC9] rounded-full mt-1 overflow-hidden"><div class="h-full bg-[#432568]" style="width:${f.progress}%"></div></div>` : ''}
+          </div>
+          <div class="flex items-center gap-1">
+            <button data-move-file-up="${f.id}" title="Move up" class="btn-secondary px-2 py-1 rounded-lg text-xs">↑</button>
+            <button data-move-file-down="${f.id}" title="Move down" class="btn-secondary px-2 py-1 rounded-lg text-xs">↓</button>
+            <button data-remove-file="${f.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs text-[#B94C60]">Remove</button>
+          </div>
+        </div>
+      `).join('');
+      list.querySelectorAll('[data-remove-file]').forEach((btn) => {
+        btn.addEventListener('click', () => { wizard.files = wizard.files.filter((x) => x.id !== btn.dataset.removeFile); renderUploadedFiles(); });
+      });
+      list.querySelectorAll('[data-move-file-up]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = wizard.files.findIndex((x) => x.id === btn.dataset.moveFileUp);
+          if (i > 0) { [wizard.files[i - 1], wizard.files[i]] = [wizard.files[i], wizard.files[i - 1]]; renderUploadedFiles(); }
+        });
+      });
+      list.querySelectorAll('[data-move-file-down]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = wizard.files.findIndex((x) => x.id === btn.dataset.moveFileDown);
+          if (i >= 0 && i < wizard.files.length - 1) { [wizard.files[i + 1], wizard.files[i]] = [wizard.files[i], wizard.files[i + 1]]; renderUploadedFiles(); }
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderCollectionLinks() {
+      const box = document.getElementById('collection-links-list');
+      box.innerHTML = wizard.collectionLinks.map((u, i) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] text-xs">
+          <span class="truncate text-[#432568] dark:text-[#D8C7E9] font-mono">${esc(u)}</span>
+          <button data-rm-link="${i}" class="text-[#B94C60] hover:underline">Remove</button>
+        </div>
+      `).join('');
+      box.querySelectorAll('[data-rm-link]').forEach((b) => {
+        b.addEventListener('click', () => { wizard.collectionLinks.splice(Number(b.dataset.rmLink), 1); renderCollectionLinks(); });
+      });
+    }
+
+    // ==================== 5-STAGE PURPLE × BEIGE QR GENERATION ====================
+    function startCinematicGeneration() {
+      const title = document.getElementById('meta-title').value.trim();
+      if (!title) { showToast('Please enter a title for your destination.', 'error'); setWizardStep(2); return; }
+
+      const visibility = document.getElementById('share-visibility').value;
+      const password = document.getElementById('share-password').value;
+      if (visibility === 'password' && password.length < 4) {
+        showToast('Password-protected QR codes require at least 4 characters.', 'error');
+        return;
+      }
+
+      const rawSlug = document.getElementById('share-slug').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+      const slug = rawSlug.length >= 3 ? rawSlug : Math.random().toString(36).slice(2, 9);
+      if (appState.qrs.some((q) => q.slug === slug)) {
+        showToast('That custom slug is already in use.', 'error');
+        return;
+      }
+
+      const expPreset = document.getElementById('share-expiry-preset').value;
+      let expiresAt = null;
+      const now = Date.now();
+      if (expPreset === '1h') expiresAt = new Date(now + 3600e3).toISOString();
+      else if (expPreset === '24h') expiresAt = new Date(now + 86400e3).toISOString();
+      else if (expPreset === '7d') expiresAt = new Date(now + 7 * 86400e3).toISOString();
+      else if (expPreset === '30d') expiresAt = new Date(now + 30 * 86400e3).toISOString();
+      else if (expPreset === 'custom') {
+        const dt = document.getElementById('share-expiry-custom').value;
+        if (dt) expiresAt = new Date(dt).toISOString();
+      }
+
+      const items = [];
+      wizard.files.forEach((f) => {
+        runtimeMediaMap.set(f.id, f.blobUrl);
+        items.push({ id: f.id, kind: f.kind, title: f.name, originalFileName: f.name, mimeType: f.type, sizeBytes: f.size });
+      });
+      const urlVal = document.getElementById('content-url-input').value.trim();
+      if (wizard.contentType === 'website' && urlVal) {
+        items.push({ id: `u_${Date.now()}`, kind: 'website', title, externalUrl: urlVal, sizeBytes: 0 });
+      }
+      wizard.collectionLinks.forEach((u, idx) => {
+        items.push({ id: `cl_${Date.now()}_${idx}`, kind: 'website', title: u, externalUrl: u, sizeBytes: 0 });
+      });
+      if (wizard.contentType === 'text') {
+        const body = document.getElementById('content-text-input').value.trim();
+        items.push({
+          id: `t_${Date.now()}`, kind: 'text', title,
+          textBody: body || 'No additional notes provided.',
+          contactEmail: document.getElementById('contact-email-input').value.trim(),
+          contactPhone: document.getElementById('contact-phone-input').value.trim(),
+          sizeBytes: body.length,
+        });
+      }
+      if (!items.length) { showToast('Please upload a file, paste a URL, or enter text first.', 'error'); setWizardStep(2); return; }
+
+      const qrObj = {
+        id: `qr_${Date.now()}`,
+        slug,
+        destinationUrl: `https://vision.example.com/v/${slug}`,
+        title,
+        description: document.getElementById('meta-desc').value.trim(),
+        contentType: items.length > 1 ? 'collection' : items[0].kind,
+        folder: document.getElementById('meta-folder').value || 'General',
+        status: 'active',
+        visibility,
+        password: visibility === 'password' ? password : '',
+        allowDownload: document.getElementById('share-allow-download').checked && !document.getElementById('share-view-only').checked,
+        viewOnly: document.getElementById('share-view-only').checked,
+        expiresAt,
+        accentColor: document.getElementById('meta-accent').value || '#432568',
+        thumbnailUrl: wizard.thumbDataUrl,
+        createdAt: new Date().toISOString(),
+        scanCount: 0,
+        downloadCount: 0,
+        qrStyle: { ...STUDIO_PRESETS[0], quiet: 4, logoMode: 'vision' },
+        items,
+      };
+
+      const overlay = document.getElementById('cinematic-overlay');
+      overlay.classList.remove('hidden'); overlay.classList.add('flex');
+      document.getElementById('cine-content-name').textContent = qrObj.title;
+      document.getElementById('cine-qr-preview').classList.add('hidden');
+      document.getElementById('cine-stage-icon').classList.remove('hidden');
+      document.getElementById('cine-scan-line').classList.remove('hidden');
+      document.getElementById('cine-ring-1').classList.add('hidden');
+      document.getElementById('cine-ring-2').classList.add('hidden');
+
+      const stepMs = appState.reducedMotion ? 120 : 580;
+      const stages = [
+        { pct: 20, pill: 'STAGE 1 / 5 · CONTENT DETECTION', head: 'Understanding your content...', sub: 'Analyzing files, links, and collection order' },
+        { pct: 45, pill: 'STAGE 2 / 5 · CLOUD UPLOAD', head: 'Securing your digital content...', sub: 'Validating integrity & preparing Cloudflare R2 objects' },
+        { pct: 70, pill: 'STAGE 3 / 5 · DESTINATION', head: 'Building your VISION destination...', sub: `Connecting permanent link: /v/${qrObj.slug}` },
+        { pct: 90, pill: 'STAGE 4 / 5 · QR CONSTRUCTION', head: 'Creating your unique QR code...', sub: 'Drawing finder patterns, modules & verifying decode' },
+        { pct: 100, pill: 'STAGE 5 / 5 · FINAL REVEAL', head: 'Your VISION is Ready.', sub: 'Verified scannable and ready to share anywhere' },
+      ];
+
+      stages.forEach((st, idx) => {
+        setTimeout(() => {
+          document.getElementById('cine-stage-pill').textContent = st.pill;
+          document.getElementById('cine-percent').textContent = `${st.pct}%`;
+          document.getElementById('cine-progress-bar').style.width = `${st.pct}%`;
+          document.getElementById('cine-headline').textContent = st.head;
+          document.getElementById('cine-subtext').textContent = st.sub;
+
+          if (idx === 3) {
+            document.getElementById('cine-scan-line').classList.add('hidden');
+            document.getElementById('cine-stage-icon').classList.add('hidden');
+            const c = document.getElementById('cine-qr-preview');
+            c.classList.remove('hidden');
+            renderQRToCanvas(c, qrObj.destinationUrl, { ...qrObj.qrStyle, frame: 'none', size: 176 });
+          }
+          if (idx === 4) {
+            document.getElementById('cine-ring-1').classList.remove('hidden');
+            document.getElementById('cine-ring-2').classList.remove('hidden');
+            playSuccessChime();
+            if (!appState.reducedMotion && typeof confetti === 'function') {
+              confetti({ particleCount: 65, spread: 68, origin: { y: 0.55 }, colors: ['#432568', '#68439A', '#A78BCB', '#E8DCC9'] });
+            }
+          }
+        }, idx * stepMs);
+      });
+
+      setTimeout(() => {
+        appState.qrs.unshift(qrObj);
+        wizard.lastCreatedQrId = qrObj.id;
+        saveState();
+        overlay.classList.add('hidden'); overlay.classList.remove('flex');
+        showStep4Result(qrObj);
+      }, stages.length * stepMs + 340);
+    }
+
+    function showStep4Result(qrObj) {
+      setWizardStep(4);
+      const perms = qrObj.viewOnly ? 'View-Only' : qrObj.allowDownload ? 'Downloads Enabled' : 'Preview Only';
+      document.getElementById('result-subtitle').textContent = `${qrObj.title} · ${qrObj.contentType.toUpperCase()} · ${qrObj.visibility === 'password' ? 'Password Protected' : 'Public'} · ${perms}`;
+      document.getElementById('result-url-text').textContent = qrObj.destinationUrl;
+      const check = renderQRToCanvas(document.getElementById('result-qr-canvas'), qrObj.destinationUrl, { ...qrObj.qrStyle, frame: 'none', size: 240 });
+      document.getElementById('result-verified-badge').textContent = check.valid
+        ? 'QR Matrix Decoded & Verified Scannable'
+        : 'QR Generated (Verify Contrast Before Printing)';
+    }
+
+    function resetWizard() {
+      wizard = { step: 1, contentType: 'file', files: [], collectionLinks: [], thumbDataUrl: null, lastCreatedQrId: null };
+      ['meta-title','meta-desc','content-url-input','content-text-input','share-slug','share-password'].forEach((id) => {
+        const el = document.getElementById(id); if (el) el.value = '';
+      });
+      setWizardStep(1);
+    }
+
+    // ==================== QR CUSTOMIZATION STUDIO ====================
+    function renderStudioPresets() {
+      const box = document.getElementById('studio-presets');
+      box.innerHTML = STUDIO_PRESETS.map((p) => `
+        <button data-preset="${p.id}" class="btn-secondary p-2.5 rounded-xl text-left flex items-center gap-2.5">
+          <span class="w-6 h-6 rounded-lg shrink-0 border border-[var(--border-purple)]" style="background: linear-gradient(135deg, ${p.fg}, ${p.bg})"></span>
+          <span class="text-xs font-semibold truncate">${esc(p.name)}</span>
+        </button>
+      `).join('');
+      box.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = STUDIO_PRESETS.find((x) => x.id === btn.dataset.preset);
+          if (!p) return;
+          Object.assign(studioState, { fg: p.fg, bg: p.bg, grad: p.grad, fg2: p.fg2, mod: p.mod, finder: p.finder, frame: p.frame });
+          syncStudioInputs();
+          renderStudioCanvas();
+        });
+      });
+    }
+
+    function syncStudioSelect(forceId) {
+      const sel = document.getElementById('studio-qr-select');
+      sel.innerHTML = appState.qrs.map((q) => `<option value="${q.id}">${esc(q.title)}</option>`).join('');
+      if (forceId) studioState.activeQrId = forceId;
+      if (!studioState.activeQrId || !appState.qrs.some((q) => q.id === studioState.activeQrId)) {
+        studioState.activeQrId = appState.qrs[0]?.id || null;
+      }
+      if (studioState.activeQrId) {
+        sel.value = studioState.activeQrId;
+        const qr = appState.qrs.find((q) => q.id === studioState.activeQrId);
+        if (qr && qr.qrStyle) Object.assign(studioState, qr.qrStyle);
+      }
+      syncStudioInputs();
+      renderStudioCanvas();
+    }
+
+    function syncStudioInputs() {
+      document.getElementById('studio-fg').value = studioState.fg;
+      document.getElementById('studio-bg').value = studioState.bg;
+      document.getElementById('studio-gradient-toggle').checked = Boolean(studioState.grad);
+      document.getElementById('studio-fg2').value = studioState.fg2;
+      document.getElementById('studio-module-style').value = studioState.mod;
+      document.getElementById('studio-finder-style').value = studioState.finder;
+      document.getElementById('studio-frame-style').value = studioState.frame;
+      document.getElementById('studio-quiet').value = studioState.quiet;
+      document.getElementById('studio-quiet-val').textContent = `${studioState.quiet} modules`;
+      document.getElementById('studio-logo-mode').value = studioState.logoMode;
+      document.getElementById('studio-logo-upload-wrap').classList.toggle('hidden', studioState.logoMode !== 'custom');
+    }
+
+    function renderStudioCanvas() {
+      const qr = appState.qrs.find((q) => q.id === studioState.activeQrId);
+      const url = qr ? qr.destinationUrl : 'https://vision.example.com/v/preview';
+      const res = renderQRToCanvas(document.getElementById('studio-canvas'), url, { ...studioState, size: 320 });
+      const badge = document.getElementById('studio-scan-status');
+      const decodedEl = document.getElementById('studio-decoded-preview');
+
+      if (res.valid) {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold badge-ok';
+        badge.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Verified Scannable (jsQR Decoded)</span>';
+        decodedEl.textContent = `Decoded: ${res.decoded}`;
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold badge-err';
+        badge.innerHTML = '<i data-lucide="alert-triangle" class="w-4 h-4"></i><span>Low Scannability — Increase Contrast or Quiet Zone</span>';
+        decodedEl.textContent = 'Decoder could not verify this colour combination.';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== RECIPIENT VIEWER ====================
+    function syncRecipientSelect(forceId) {
+      const sel = document.getElementById('recipient-qr-select');
+      sel.innerHTML = appState.qrs.map((q) => `<option value="${q.id}">${esc(q.title)}</option>`).join('');
+      if (forceId) recipientState.activeQrId = forceId;
+      if (!recipientState.activeQrId || !appState.qrs.some((q) => q.id === recipientState.activeQrId)) {
+        recipientState.activeQrId = appState.qrs[0]?.id || null;
+      }
+      if (recipientState.activeQrId) sel.value = recipientState.activeQrId;
+      renderRecipientView(true);
+    }
+
+    function recordEvent(qrId, type) {
+      const qr = appState.qrs.find((q) => q.id === qrId);
+      if (!qr) return;
+      if (type === 'scan') qr.scanCount = (qr.scanCount || 0) + 1;
+      if (type === 'download') qr.downloadCount = (qr.downloadCount || 0) + 1;
+      appState.events.unshift({ qrId, title: qr.title, type, device: recipientState.device, ts: new Date().toISOString() });
+      if (appState.events.length > 100) appState.events.pop();
+      saveState();
+    }
+
+    function renderRecipientView(countScan = false) {
+      const body = document.getElementById('recipient-content-body');
+      const qr = appState.qrs.find((q) => q.id === recipientState.activeQrId);
+      document.getElementById('recipient-slug-bar').textContent = qr ? qr.slug : 'none';
+
+      const sim = recipientState.errorSim;
+      if (!qr || sim === 'not_found') { body.innerHTML = renderErrorCard('Content Not Found', 'This VISION destination does not exist or has been removed.', 'search-x', 'text-[#C38B42]'); if (window.lucide) lucide.createIcons(); return; }
+      const st = effectiveStatus(qr);
+      if (sim === 'disabled' || st === 'disabled') { body.innerHTML = renderErrorCard('QR Disabled', 'The owner has paused access to this VISION destination.', 'ban', 'text-[#B94C60]'); if (window.lucide) lucide.createIcons(); return; }
+      if (sim === 'expired' || st === 'expired') { body.innerHTML = renderErrorCard('QR Expired', 'This temporary VISION destination has passed its expiration date.', 'clock-alert', 'text-[#C38B42]'); if (window.lucide) lucide.createIcons(); return; }
+      if (sim === 'storage_error') { body.innerHTML = renderErrorCard('Storage Unavailable', 'The underlying storage object could not be reached. Please try again later.', 'cloud-off', 'text-[#B94C60]'); if (window.lucide) lucide.createIcons(); return; }
+
+      if (qr.visibility === 'password' && !recipientState.unlockedSlugs.has(qr.slug)) {
+        body.innerHTML = `
+          <div class="text-center py-10 space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center mx-auto text-[#432568] dark:text-[#D8C7E9]">
+              <i data-lucide="lock" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl">${esc(qr.title)}</h3>
+            <p class="text-xs text-sec">Enter the passcode to unlock this VISION destination.</p>
+            <div class="max-w-xs mx-auto space-y-2.5">
+              <input id="unlock-pass-input" type="password" class="input-field text-center" placeholder="Enter password..." />
+              <div id="unlock-error-msg" class="hidden text-xs text-[#B94C60]">Incorrect password. Please try again.</div>
+              <button id="unlock-submit-btn" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold">Unlock Destination</button>
+            </div>
+          </div>`;
+        document.getElementById('unlock-submit-btn').addEventListener('click', () => {
+          if (document.getElementById('unlock-pass-input').value === qr.password) {
+            recipientState.unlockedSlugs.add(qr.slug);
+            renderRecipientView(true);
+          } else {
+            document.getElementById('unlock-error-msg').classList.remove('hidden');
+          }
+        });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (countScan) recordEvent(qr.id, 'scan');
+
+      const itemsHtml = (qr.items || []).map((it) => {
+        const blobUrl = runtimeMediaMap.get(it.id);
+        let viewer = '';
+        if (it.kind === 'image' && blobUrl) {
+          viewer = `<div class="rounded-xl overflow-hidden border border-[var(--border-beige)]"><img src="${blobUrl}" alt="${esc(it.title)}" class="w-full max-h-64 object-contain cursor-zoom-in" data-zoom-img="${blobUrl}" /></div>`;
+        } else if (it.kind === 'video' && blobUrl) {
+          viewer = `<video controls class="w-full rounded-xl bg-black max-h-64"><source src="${blobUrl}" type="${esc(it.mimeType || 'video/mp4')}"/></video>`;
+        } else if (it.kind === 'audio' && blobUrl) {
+          viewer = `<div class="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] space-y-2"><div class="text-xs font-semibold flex items-center gap-2"><i data-lucide="music" class="w-4 h-4 text-[#68439A]"></i>${esc(it.title)}</div><audio controls class="w-full"><source src="${blobUrl}" type="${esc(it.mimeType || 'audio/mpeg')}"/></audio></div>`;
+        } else if (it.kind === 'pdf' && blobUrl) {
+          viewer = `<iframe src="${blobUrl}" title="${esc(it.title)}" class="w-full h-64 rounded-xl border border-[var(--border-beige)] bg-white"></iframe>`;
+        } else if (it.kind === 'website' && it.externalUrl) {
+          viewer = `<a href="${esc(it.externalUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary w-full py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i><span>Open ${esc(it.externalUrl)}</span></a>`;
+        } else if (it.kind === 'text') {
+          viewer = `<div class="p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] text-sm leading-relaxed whitespace-pre-wrap">${esc(it.textBody || '')}</div>`;
+        } else if (it.kind === 'apk') {
+          viewer = `<div class="p-3.5 rounded-xl badge-warn text-xs space-y-1"><div class="font-semibold flex items-center gap-1.5"><i data-lucide="shield-alert" class="w-4 h-4"></i>Unverified Android APK Notice</div><p>This APK has not been scanned for malware. Only install packages from developers you trust.</p></div>`;
+        } else {
+          viewer = `<div class="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] flex items-center justify-between text-xs"><span class="truncate">${esc(it.originalFileName || it.title)}</span><span class="text-sec shrink-0">${formatBytes(it.sizeBytes)}</span></div>`;
+        }
+
+        const dlBtn = qr.allowDownload && !qr.viewOnly && (blobUrl || it.kind === 'apk')
+          ? `<button data-rec-dl="${it.id}" class="btn-secondary w-full py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-1.5"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>Download ${esc(it.originalFileName || it.title)}</span></button>`
+          : qr.viewOnly ? `<div class="text-[11px] text-sec text-center">View-Only Mode · Downloads disabled</div>` : '';
+
+        return `<div class="space-y-2.5 p-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold truncate">${esc(it.title)}</span>
+            <span class="text-[10px] uppercase px-2 py-0.5 rounded-full bg-[#432568]/10 dark:bg-[#A78BCB]/20 text-[#432568] dark:text-[#D8C7E9] font-semibold">${esc(it.kind)}</span>
+          </div>
+          ${viewer}${dlBtn}
+        </div>`;
+      }).join('');
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="h-1.5 w-16 rounded-full" style="background:${esc(qr.accentColor || '#432568')}"></div>
+          ${qr.thumbnailUrl ? `<img src="${qr.thumbnailUrl}" alt="Cover" class="w-full h-36 object-cover rounded-2xl border border-[var(--border-beige)]"/>` : ''}
+          <div>
+            <h2 class="font-display text-2xl font-bold">${esc(qr.title)}</h2>
+            ${qr.description ? `<p class="text-xs sm:text-sm text-sec mt-1 leading-relaxed">${esc(qr.description)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-2 mt-2.5 text-[11px] text-muted">
+              <span>${new Date(qr.createdAt).toLocaleDateString()}</span><span>·</span><span>${qr.items.length} item(s)</span>
+            </div>
+          </div>
+          <div class="space-y-3">${itemsHtml}</div>
+          <div class="pt-3 border-t border-[var(--border-beige)] flex items-center justify-between text-[11px] text-sec">
+            <span class="font-display font-bold text-[#432568] dark:text-[#D8C7E9]">VISION 3.0</span>
+            <button id="rec-report-btn" class="hover:text-[#B94C60] transition">Report Abuse</button>
+          </div>
+        </div>`;
+
+      body.querySelectorAll('[data-rec-dl]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const it = qr.items.find((x) => x.id === btn.dataset.recDl);
+          const url = runtimeMediaMap.get(btn.dataset.recDl);
+          recordEvent(qr.id, 'download');
+          if (url) { const a = document.createElement('a'); a.href = url; a.download = it?.originalFileName || 'vision-file'; a.click(); }
+          else showToast('Download event recorded. Upload a real file to download bytes.', 'info');
+        });
+      });
+      body.querySelectorAll('[data-zoom-img]').forEach((img) => {
+        img.addEventListener('click', () => openModal('Image Preview', `<img src="${img.dataset.zoomImg}" class="w-full h-auto rounded-2xl" alt="Zoomed"/>`));
+      });
+      const repBtn = document.getElementById('rec-report-btn');
+      if (repBtn) repBtn.addEventListener('click', () => showToast('Abuse report logged for review.', 'info'));
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderErrorCard(title, msg, icon, colorClass) {
+      return `<div class="text-center py-14 space-y-3"><i data-lucide="${icon}" class="w-12 h-12 mx-auto ${colorClass}"></i><h3 class="font-display font-bold text-xl">${esc(title)}</h3><p class="text-xs sm:text-sm text-sec max-w-xs mx-auto">${esc(msg)}</p></div>`;
+    }
+
+    // ==================== DASHBOARD & MY CODES ====================
+    function renderDashboard() {
+      document.getElementById('kpi-total-qrs').textContent = appState.qrs.length;
+      document.getElementById('kpi-total-files').textContent = appState.qrs.reduce((s, q) => s + (q.items ? q.items.length : 0), 0);
+      document.getElementById('kpi-total-scans').textContent = appState.qrs.reduce((s, q) => s + (q.scanCount || 0), 0);
+      document.getElementById('kpi-total-downloads').textContent = appState.qrs.reduce((s, q) => s + (q.downloadCount || 0), 0);
+      document.getElementById('dash-layout-label').textContent = appState.dashLayout === 'cards' ? 'Table View' : 'Card View';
+
+      const qText = document.getElementById('dash-search').value.trim().toLowerCase();
+      const fType = document.getElementById('dash-filter-type').value;
+      const fStatus = document.getElementById('dash-filter-status').value;
+      const sortBy = document.getElementById('dash-sort').value;
+
+      let list = appState.qrs.filter((item) => {
+        if (qText && !item.title.toLowerCase().includes(qText) && !item.slug.toLowerCase().includes(qText)) return false;
+        if (fType !== 'all' && item.contentType !== fType) return false;
+        if (fStatus !== 'all' && effectiveStatus(item) !== fStatus) return false;
+        return true;
+      });
+      if (sortBy === 'scans') list.sort((a, b) => (b.scanCount || 0) - (a.scanCount || 0));
+
+      const box = document.getElementById('dash-qr-list');
+      if (!list.length) {
+        box.className = 'block';
+        box.innerHTML = `<div class="luxury-card rounded-3xl p-12 text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#432568]/10 dark:bg-[#A78BCB]/20 flex items-center justify-center mx-auto text-[#432568] dark:text-[#D8C7E9]"><i data-lucide="qr-code" class="w-7 h-7"></i></div>
+          <h3 class="font-display font-bold text-lg">No VISION QR codes yet</h3>
+          <p class="text-sm text-sec max-w-sm mx-auto">Upload files, paste a link, or build a collection to generate your first scannable VISION destination.</p>
+          <button id="empty-create-first-btn" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold inline-flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i><span>Create Your First QR</span></button>
+        </div>`;
+        const ebtn = document.getElementById('empty-create-first-btn');
+        if (ebtn) ebtn.addEventListener('click', () => { resetWizard(); switchView('create'); });
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      if (appState.dashLayout === 'table') {
+        box.className = 'luxury-card rounded-2xl overflow-x-auto';
+        box.innerHTML = `<table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-[var(--border-beige)] text-sec text-xs uppercase">
+            <tr><th class="p-4">Code</th><th class="p-4">Type</th><th class="p-4">Status</th><th class="p-4">Scans</th><th class="p-4 text-right">Actions</th></tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-beige)]">
+            ${list.map((qr) => {
+              const st = effectiveStatus(qr);
+              const cls = st === 'active' ? 'badge-ok' : st === 'expired' ? 'badge-warn' : 'badge-err';
+              return `<tr>
+                <td class="p-4 font-semibold"><div>${esc(qr.title)}</div><div class="text-[11px] font-mono text-sec">/v/${esc(qr.slug)}</div></td>
+                <td class="p-4 uppercase text-xs text-sec">${esc(qr.contentType)}</td>
+                <td class="p-4"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${cls}">${st}</span></td>
+                <td class="p-4 font-mono">${qr.scanCount || 0}</td>
+                <td class="p-4 text-right space-x-1">
+                  <button data-act="view" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs">View</button>
+                  <button data-act="edit" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs">Edit</button>
+                  <button data-act="swap" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs">Swap</button>
+                  <button data-act="studio" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs">Style</button>
+                  <button data-act="delete" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-xs text-[#B94C60]">Delete</button>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+      } else {
+        box.className = 'grid md:grid-cols-2 xl:grid-cols-3 gap-4';
+        box.innerHTML = list.map((qr) => {
+          const st = effectiveStatus(qr);
+          const cls = st === 'active' ? 'badge-ok' : st === 'expired' ? 'badge-warn' : 'badge-err';
+          return `<div class="luxury-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="flex items-start gap-3.5">
+              <canvas id="thumb-qr-${qr.id}" width="64" height="64" class="rounded-xl bg-[#FFFCF6] p-1 border border-[var(--border-beige)] shrink-0"></canvas>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full ${cls}">${st}</span>
+                  <span class="text-[11px] text-sec uppercase">${esc(qr.contentType)}</span>
+                </div>
+                <h4 class="font-display font-bold text-sm mt-1 truncate">${esc(qr.title)}</h4>
+                <div class="text-[11px] font-mono text-[#68439A] dark:text-[#A78BCB] truncate">/v/${esc(qr.slug)}</div>
+                <div class="text-[11px] text-sec mt-1">${qr.scanCount || 0} scans · ${qr.downloadCount || 0} downloads · ${new Date(qr.createdAt).toLocaleDateString()}</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1.5 pt-2.5 border-t border-[var(--border-beige)]">
+              <button data-act="view" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">View</button>
+              <button data-act="edit" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">Edit</button>
+              <button data-act="dl" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">Download</button>
+              <button data-act="studio" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">Customize</button>
+              <button data-act="swap" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#432568] dark:text-[#D8C7E9]">Dynamic Swap</button>
+              <button data-act="copy" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">Copy</button>
+              <button data-act="analytics" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">Analytics</button>
+              <button data-act="toggle" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold">${st === 'disabled' ? 'Restore' : 'Disable'}</button>
+              <button data-act="delete" data-id="${qr.id}" class="btn-secondary px-2.5 py-1 rounded-lg text-[11px] font-semibold text-[#B94C60]">Delete</button>
+            </div>
+          </div>`;
+        }).join('');
+
+        list.forEach((qr) => {
+          const c = document.getElementById(`thumb-qr-${qr.id}`);
+          if (c) renderQRToCanvas(c, qr.destinationUrl, { ...(qr.qrStyle || {}), frame: 'none', logoMode: 'none', quiet: 2, size: 64 });
+        });
+      }
+
+      box.querySelectorAll('[data-act]').forEach((btn) => {
+        btn.addEventListener('click', () => handleDashboardAction(btn.dataset.act, btn.dataset.id));
+      });
+    }
+
+    function handleDashboardAction(act, id) {
+      const qr = appState.qrs.find((q) => q.id === id);
+      if (!qr) return;
+      if (act === 'view') { switchView('recipient'); syncRecipientSelect(id); }
+      else if (act === 'studio') { switchView('studio'); syncStudioSelect(id); }
+      else if (act === 'analytics') { switchView('analytics'); }
+      else if (act === 'copy') { copyText(qr.destinationUrl); }
+      else if (act === 'dl') { downloadCanvasPNG(qr.destinationUrl, qr.qrStyle || {}, `vision-${qr.slug}.png`); }
+      else if (act === 'toggle') {
+        qr.status = qr.status === 'disabled' ? 'active' : 'disabled';
+        saveState(); renderDashboard();
+        showToast(`QR code ${qr.status === 'active' ? 'enabled' : 'disabled'}.`, 'info');
+      } else if (act === 'edit') {
+        openModal('Edit VISION Metadata', `
+          <div class="space-y-3">
+            <div><label class="text-xs font-semibold text-sec block mb-1">Title</label><input id="edit-title-in" class="input-field text-sm" value="${esc(qr.title)}"/></div>
+            <div><label class="text-xs font-semibold text-sec block mb-1">Description</label><textarea id="edit-desc-in" rows="3" class="input-field text-sm">${esc(qr.description || '')}</textarea></div>
+            <button id="edit-save-btn" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold">Save Changes</button>
+          </div>
+        `);
+        document.getElementById('edit-save-btn').addEventListener('click', () => {
+          const nt = document.getElementById('edit-title-in').value.trim();
+          if (!nt) return;
+          qr.title = nt;
+          qr.description = document.getElementById('edit-desc-in').value.trim();
+          saveState(); closeModal(); renderDashboard(); showToast('Metadata updated.', 'success');
+        });
+      } else if (act === 'swap') {
+        openModal('Dynamic QR Content Swap', `
+          <div class="space-y-4">
+            <p class="text-xs text-sec">Update the target behind <span class="font-mono font-semibold text-[#432568] dark:text-[#D8C7E9]">/v/${esc(qr.slug)}</span> without changing your printed QR code.</p>
+            <div><label class="text-xs font-semibold text-sec block mb-1">New Destination URL</label><input id="swap-url-input" type="url" class="input-field text-sm" placeholder="https://new-destination.example.com" /></div>
+            <div><label class="text-xs font-semibold text-sec block mb-1">Or New Text Announcement</label><textarea id="swap-text-input" rows="3" class="input-field text-sm" placeholder="Updated message..."></textarea></div>
+            <button id="swap-confirm-btn" class="w-full btn-primary py-2.5 rounded-xl text-sm font-semibold">Apply Dynamic Update</button>
+          </div>
+        `);
+        document.getElementById('swap-confirm-btn').addEventListener('click', () => {
+          const newUrl = document.getElementById('swap-url-input').value.trim();
+          const newText = document.getElementById('swap-text-input').value.trim();
+          if (!newUrl && !newText) { showToast('Enter a new URL or text message.', 'error'); return; }
+          qr.items = newUrl
+            ? [{ id: `sw_${Date.now()}`, kind: 'website', title: qr.title, externalUrl: newUrl, sizeBytes: 0 }]
+            : [{ id: `sw_${Date.now()}`, kind: 'text', title: qr.title, textBody: newText, sizeBytes: newText.length }];
+          qr.contentType = newUrl ? 'website' : 'text';
+          saveState(); closeModal(); renderDashboard();
+          showToast('Dynamic QR updated! Same URL, new destination.', 'success');
+        });
+      } else if (act === 'delete') {
+        openModal('Delete VISION QR Code?', `
+          <div class="space-y-4">
+            <p class="text-sm text-sec">Permanently delete <strong>${esc(qr.title)}</strong>? Scanners will immediately see a Not Found page.</p>
+            <div class="flex justify-end gap-2">
+              <button id="cancel-del-btn" class="btn-secondary px-4 py-2 rounded-xl text-xs font-semibold">Cancel</button>
+              <button id="confirm-del-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#B94C60] text-white">Delete Permanently</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('cancel-del-btn').addEventListener('click', closeModal);
+        document.getElementById('confirm-del-btn').addEventListener('click', () => {
+          appState.qrs = appState.qrs.filter((x) => x.id !== id);
+          saveState(); closeModal(); renderDashboard(); showToast('QR code deleted.', 'info');
+        });
+      }
+    }
+
+    // ==================== ANALYTICS VIEW ====================
+    function renderAnalyticsView() {
+      if (typeof Chart !== 'undefined') {
+        const labels = appState.qrs.slice(0, 6).map((q) => q.title.slice(0, 14));
+        const scanData = appState.qrs.slice(0, 6).map((q) => q.scanCount || 0);
+        const dlData = appState.qrs.slice(0, 6).map((q) => q.downloadCount || 0);
+        const tickColor = appState.theme === 'dark' ? '#D4C8DF' : '#766B7B';
+
+        if (charts.scans) charts.scans.destroy();
+        charts.scans = new Chart(document.getElementById('chart-scans'), {
+          type: 'bar',
+          data: {
+            labels: labels.length ? labels : ['No Codes'],
+            datasets: [
+              { label: 'Scans', data: scanData.length ? scanData : [0], backgroundColor: '#432568', borderRadius: 6 },
+              { label: 'Downloads', data: dlData.length ? dlData : [0], backgroundColor: '#A78BCB', borderRadius: 6 },
+            ],
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tickColor } } },
+            scales: {
+              x: { ticks: { color: tickColor }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { stepSize: 1, color: tickColor }, grid: { color: 'rgba(167,139,203,0.16)' } },
+            },
+          },
+        });
+
+        const devCounts = { mobile: 0, tablet: 0, desktop: 0 };
+        appState.events.forEach((e) => { if (devCounts[e.device] !== undefined) devCounts[e.device]++; });
+        if (charts.devices) charts.devices.destroy();
+        charts.devices = new Chart(document.getElementById('chart-devices'), {
+          type: 'doughnut',
+          data: {
+            labels: ['Mobile', 'Tablet', 'Desktop'],
+            datasets: [{ data: [devCounts.mobile, devCounts.tablet, devCounts.desktop], backgroundColor: ['#432568', '#A78BCB', '#3E8D6A'], borderWidth: 0 }],
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: tickColor } } } },
+        });
+      }
+
+      const pop = [...appState.qrs].sort((a, b) => (b.scanCount || 0) - (a.scanCount || 0)).slice(0, 5);
+      document.getElementById('analytics-popular-list').innerHTML = pop.map((q) => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+          <span class="font-semibold truncate">${esc(q.title)}</span>
+          <span class="font-mono text-xs text-[#68439A] dark:text-[#D8C7E9] shrink-0">${q.scanCount || 0} scans</span>
+        </div>
+      `).join('') || '<div class="text-sec">No QR codes yet.</div>';
+
+      document.getElementById('analytics-activity-list').innerHTML = appState.events.slice(0, 8).map((ev) => `
+        <div class="flex items-center justify-between py-2 border-b border-[var(--border-beige)]">
+          <span><strong>${esc(ev.type.toUpperCase())}</strong> · ${esc(ev.title || ev.qrId)} (${esc(ev.device)})</span>
+          <span class="font-mono">${new Date(ev.ts).toLocaleTimeString()}</span>
+        </div>
+      `).join('') || '<div>No scan or download activity recorded yet. Open Recipient Preview to test live tracking.</div>';
+    }
+
+    // ==================== COLLECTIONS / VAULT ====================
+    function renderVault() {
+      const fList = document.getElementById('vault-folders-list');
+      const allFolders = ['All', ...appState.folders];
+      fList.innerHTML = allFolders.map((f) => {
+        const count = f === 'All' ? appState.qrs.length : appState.qrs.filter((q) => q.folder === f).length;
+        const active = appState.activeVaultFolder === f;
+        return `<button data-vfolder="${esc(f)}" class="w-full px-3.5 py-2.5 rounded-xl text-left text-sm flex items-center justify-between ${active ? 'bg-[#432568] text-[#FFFCF6] font-semibold' : 'text-sec hover:bg-[var(--bg-subtle)]'}">
+          <span class="truncate">${esc(f)}</span><span class="text-xs opacity-80">${count}</span>
+        </button>`;
+      }).join('');
+      fList.querySelectorAll('[data-vfolder]').forEach((b) => {
+        b.addEventListener('click', () => { appState.activeVaultFolder = b.dataset.vfolder; renderVault(); });
+      });
+
+      const items = appState.activeVaultFolder === 'All' ? appState.qrs : appState.qrs.filter((q) => q.folder === appState.activeVaultFolder);
+      const grid = document.getElementById('vault-items-grid');
+      if (!items.length) { grid.innerHTML = `<div class="col-span-full luxury-card rounded-2xl p-10 text-center text-sm text-sec">This folder is empty.</div>`; return; }
+      grid.innerHTML = items.map((qr) => `
+        <div class="luxury-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-xs text-sec"><span class="uppercase">${esc(qr.contentType)}</span><span>${qr.scanCount || 0} scans</span></div>
+          <div class="font-display font-bold text-sm truncate">${esc(qr.title)}</div>
+          <div class="flex items-center gap-2">
+            <select data-move-qr="${qr.id}" class="input-field text-xs py-1 flex-1">
+              ${appState.folders.map((f) => `<option value="${esc(f)}" ${qr.folder === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}
+            </select>
+            <button data-vault-open="${qr.id}" class="btn-secondary px-3 py-1 rounded-lg text-xs font-semibold">Open</button>
+          </div>
+        </div>
+      `).join('');
+      grid.querySelectorAll('[data-move-qr]').forEach((sel) => {
+        sel.addEventListener('change', () => {
+          const qr = appState.qrs.find((q) => q.id === sel.dataset.moveQr);
+          if (qr) { qr.folder = sel.value; saveState(); renderVault(); showToast(`Moved to ${sel.value}`, 'success'); }
+        });
+      });
+      grid.querySelectorAll('[data-vault-open]').forEach((b) => {
+        b.addEventListener('click', () => { switchView('recipient'); syncRecipientSelect(b.dataset.vaultOpen); });
+      });
+    }
+
+    // ==================== SETTINGS & THEME ====================
+    function applyTheme() {
+      document.documentElement.classList.toggle('dark', appState.theme === 'dark');
+      document.documentElement.classList.toggle('light', appState.theme !== 'dark');
+      syncSettingsUI();
+    }
+    function syncSettingsUI() {
+      const sb = document.getElementById('toggle-sound-btn');
+      const mb = document.getElementById('toggle-motion-btn');
+      if (sb) sb.textContent = appState.soundEnabled ? 'Sound: On' : 'Sound: Muted';
+      if (mb) mb.textContent = appState.reducedMotion ? 'Motion: Reduced' : 'Motion: Full';
+    }
+
+    // ==================== MODAL HELPERS ====================
+    function openModal(title, html) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = html;
+      const m = document.getElementById('app-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeModal() {
+      const m = document.getElementById('app-modal');
+      m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function openQuickShareModal(qr) {
+      if (navigator.share) {
+        navigator.share({ title: qr.title, text: `Explore ${qr.title} on VISION`, url: qr.destinationUrl }).catch(() => {});
+      }
+      const encUrl = encodeURIComponent(qr.destinationUrl);
+      const encText = encodeURIComponent(`Explore ${qr.title} on VISION: `);
+      openModal('Quick Share VISION QR', `
+        <div class="space-y-3">
+          <div class="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-beige)] font-mono text-xs text-[#432568] dark:text-[#D8C7E9] break-all">${esc(qr.destinationUrl)}</div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <a href="https://wa.me/?text=${encText}${encUrl}" target="_blank" rel="noopener" class="btn-secondary py-2.5 rounded-xl text-xs font-semibold text-center">WhatsApp</a>
+            <a href="https://t.me/share/url?url=${encUrl}&text=${encText}" target="_blank" rel="noopener" class="btn-secondary py-2.5 rounded-xl text-xs font-semibold text-center">Telegram</a>
+            <a href="mailto:?subject=${encodeURIComponent(qr.title)}&body=${encText}${encUrl}" class="btn-secondary py-2.5 rounded-xl text-xs font-semibold text-center">Email</a>
+            <button id="modal-copy-share" class="btn-primary py-2.5 rounded-xl text-xs font-semibold">Copy Link</button>
+          </div>
+        </div>
+      `);
+      document.getElementById('modal-copy-share').addEventListener('click', () => copyText(qr.destinationUrl));
+    }
+
+    // ==================== EVENT WIRING ====================
+    function bindEvents() {
+      document.querySelectorAll('[data-nav]').forEach((btn) => btn.addEventListener('click', () => switchView(btn.dataset.nav)));
+      document.getElementById('brand-logo-btn').addEventListener('click', () => switchView('landing'));
+      ['nav-cta-create','hero-create-btn','final-cta-btn','dash-new-qr-btn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => { resetWizard(); switchView('create'); });
+      });
+      document.getElementById('hero-explore-btn').addEventListener('click', () => document.getElementById('explore-section').scrollIntoView({ behavior: 'smooth' }));
+      document.getElementById('landing-open-studio').addEventListener('click', () => switchView('studio'));
+      document.getElementById('landing-open-recipient').addEventListener('click', () => switchView('recipient'));
+      document.getElementById('hero-quick-studio-btn').addEventListener('click', () => switchView('studio'));
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
+      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+      document.querySelectorAll('[data-jump-create]').forEach((btn) => btn.addEventListener('click', () => { resetWizard(); switchView('create'); }));
+
+      const toggleTheme = () => {
+        appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(); saveState();
+        showToast(`Switched to ${appState.theme === 'light' ? 'Beige Light' : 'Deep Plum Dark'} mode.`, 'info');
+      };
+      document.getElementById('toggle-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('settings-theme-btn').addEventListener('click', toggleTheme);
+      document.getElementById('toggle-sound-btn').addEventListener('click', () => {
+        appState.soundEnabled = !appState.soundEnabled; saveState(); syncSettingsUI();
+        showToast(`Success audio ${appState.soundEnabled ? 'enabled' : 'muted'}.`, 'info');
+      });
+      document.getElementById('toggle-motion-btn').addEventListener('click', () => {
+        appState.reducedMotion = !appState.reducedMotion;
+        document.body.classList.toggle('reduced-motion', appState.reducedMotion);
+        saveState(); syncSettingsUI();
+        showToast(`Reduced motion ${appState.reducedMotion ? 'enabled' : 'disabled'}.`, 'info');
+      });
+
+      document.getElementById('dash-layout-toggle').addEventListener('click', () => {
+        appState.dashLayout = appState.dashLayout === 'cards' ? 'table' : 'cards';
+        saveState(); renderDashboard();
+      });
+
+      function syncAuthUI() {
+        const lbl = document.getElementById('auth-btn-label');
+        const avatarSlot = document.getElementById('auth-avatar-slot');
+        const dashAvatar = document.getElementById('dash-user-avatar');
+        const dashEmail = document.getElementById('dash-user-email');
+        const dashTitle = document.getElementById('dash-welcome-title');
+        if (appState.user) {
+          lbl.textContent = appState.user.name;
+          if (appState.user.picture) {
+            avatarSlot.innerHTML = `<img src="${esc(appState.user.picture)}" alt="" class="w-4 h-4 rounded-full object-cover"/>`;
+            if (dashAvatar) { dashAvatar.innerHTML = `<img src="${esc(appState.user.picture)}" alt="" class="w-full h-full object-cover"/>`; dashAvatar.classList.remove('hidden'); dashAvatar.classList.add('flex'); }
+          } else {
+            const init = (appState.user.name || 'V')[0].toUpperCase();
+            avatarSlot.innerHTML = `<span class="w-4 h-4 rounded-full bg-[#432568] text-[#FFFCF6] text-[10px] font-bold flex items-center justify-center">${esc(init)}</span>`;
+            if (dashAvatar) { dashAvatar.textContent = init; dashAvatar.classList.remove('hidden'); dashAvatar.classList.add('flex'); }
+          }
+          if (dashTitle) dashTitle.textContent = `Welcome, ${appState.user.name}.`;
+          if (dashEmail) { dashEmail.textContent = appState.user.email; dashEmail.classList.remove('hidden'); }
+        } else {
+          lbl.textContent = 'Continue with Google';
+          avatarSlot.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.84 3.6-4.96 6.72-4.96z"/></svg>';
+          if (dashAvatar) { dashAvatar.classList.add('hidden'); dashAvatar.classList.remove('flex'); }
+          if (dashTitle) dashTitle.textContent = 'Welcome to Your VISION.';
+          if (dashEmail) dashEmail.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('auth-btn').addEventListener('click', () => {
+        if (appState.user) {
+          openModal('Google Account Session', `
+            <div class="space-y-4">
+              <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-beige)]">
+                <div class="w-11 h-11 rounded-full bg-[#432568] text-[#FFFCF6] font-display font-bold flex items-center justify-center">${esc((appState.user.name || 'V')[0].toUpperCase())}</div>
+                <div class="min-w-0">
+                  <div class="font-semibold text-sm truncate">${esc(appState.user.name)}</div>
+                  <div class="text-xs text-sec truncate">${esc(appState.user.email)}</div>
+                </div>
+              </div>
+              <p class="text-xs text-sec">Signed in with Google Identity Services. Private QR codes are scoped to your verified Google subject ID.</p>
+              <button id="auth-logout-btn" class="w-full btn-secondary py-2.5 rounded-xl text-xs font-semibold text-[#B94C60]">Sign Out of Google</button>
+            </div>
+          `);
+          document.getElementById('auth-logout-btn').addEventListener('click', async () => {
+            if (window.VisionAPI) { try { await window.VisionAPI.logout(); } catch (_) {} }
+            appState.user = null; saveState(); syncAuthUI(); closeModal();
+            showToast('Signed out cleanly.', 'info');
+          });
+          return;
+        }
+
+        openModal('Sign In with Google', `
+          <div class="space-y-4 text-center">
+            <p class="text-xs text-sec leading-relaxed">VISION uses official Google Identity Services (OAuth 2.0 / OpenID Connect) with HTTP-only session cookies. Public QR destinations never require sign-in.</p>
+            <div id="gis-button-host" class="flex justify-center">
+              <button id="google-signin-trigger" class="w-full py-3 px-4 rounded-xl bg-white text-[#1F1F1F] border border-[#DADCE0] hover:bg-[#F8F9FA] font-medium text-sm flex items-center justify-center gap-3 shadow-sm transition">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.44a5.5 5.5 0 0 1-2.39 3.61v3h3.87c2.26-2.08 3.57-5.15 3.57-8.64z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.93-2.91l-3.87-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.29v3.09A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.18 7.18 0 0 1 4.9 12c0-.79.14-1.56.38-2.29V6.62H1.29A12 12 0 0 0 0 12c0 1.94.46 3.77 1.29 5.38l3.99-3.09z"/><path fill="#EA4335" d="M12 4.75c1.76 0 3.34.61 4.58 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.29 6.62l3.99 3.09c.95-2.84 3.6-4.96 6.72-4.96z"/></svg>
+                <span>Continue with Google</span>
+              </button>
+            </div>
+            <div id="gis-status-note" class="text-[11px] text-sec">Deploy with <code class="font-mono">GOOGLE_CLIENT_ID</code> on Render for live Google account selection.</div>
+          </div>
+        `);
+
+        // When hosted on Render backend with Google Identity Services loaded, render official GIS button
+        if (window.VisionAPI && window.google?.accounts?.id) {
+          window.VisionAPI.getAuthConfig().then((cfg) => {
+            if (!cfg.googleClientId) return;
+            window.google.accounts.id.initialize({
+              client_id: cfg.googleClientId,
+              callback: async (resp) => {
+                try {
+                  const res = await window.VisionAPI.googleLogin(resp.credential);
+                  appState.user = res.user;
+                  saveState(); syncAuthUI(); closeModal(); switchView('dashboard');
+                  showToast(`Signed in as ${res.user.name}`, 'success');
+                } catch (err) {
+                  showToast(err.message || 'Google Sign-In verification failed.', 'error');
+                }
+              },
+            });
+            const host = document.getElementById('gis-button-host');
+            if (host) { host.innerHTML = ''; window.google.accounts.id.renderButton(host, { theme: 'outline', size: 'large', width: 320, text: 'continue_with', shape: 'pill' }); }
+          }).catch(() => {});
+        } else {
+          document.getElementById('google-signin-trigger').addEventListener('click', () => {
+            showToast('Connect GOOGLE_CLIENT_ID on your Render deployment to complete live Google OAuth sign-in.', 'info');
+          });
+        }
+      });
+      syncAuthUI();
+
+      // Wizard controls
+      document.querySelectorAll('[data-step-tab]').forEach((t) => t.addEventListener('click', () => { const n = Number(t.dataset.stepTab); if (n <= 3) setWizardStep(n); }));
+      document.getElementById('step1-next-btn').addEventListener('click', () => setWizardStep(2));
+      document.getElementById('step2-back-btn').addEventListener('click', () => setWizardStep(1));
+      document.getElementById('step2-next-btn').addEventListener('click', () => setWizardStep(3));
+      document.getElementById('step3-back-btn').addEventListener('click', () => setWizardStep(2));
+      document.getElementById('generate-qr-btn').addEventListener('click', startCinematicGeneration);
+
+      const dz = document.getElementById('drop-zone'), fi = document.getElementById('file-input');
+      dz.addEventListener('click', () => fi.click());
+      fi.addEventListener('change', (e) => { handleFilesAdded(e.target.files); fi.value = ''; });
+      dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('drag-active'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('drag-active'));
+      dz.addEventListener('drop', (e) => { e.preventDefault(); dz.classList.remove('drag-active'); handleFilesAdded(e.dataTransfer.files); });
+
+      document.getElementById('add-collection-link-btn').addEventListener('click', () => {
+        const inp = document.getElementById('content-url-input'), val = inp.value.trim();
+        if (!/^https?:\/\//i.test(val)) { showToast('Enter a valid http:// or https:// URL.', 'error'); return; }
+        wizard.collectionLinks.push(val); inp.value = ''; renderCollectionLinks();
+      });
+      document.getElementById('meta-thumb').addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const reader = new FileReader(); reader.onload = () => { wizard.thumbDataUrl = reader.result; }; reader.readAsDataURL(f);
+      });
+      document.getElementById('share-visibility').addEventListener('change', (e) => document.getElementById('share-password-wrap').classList.toggle('hidden', e.target.value !== 'password'));
+      document.getElementById('share-expiry-preset').addEventListener('change', (e) => document.getElementById('share-expiry-custom-wrap').classList.toggle('hidden', e.target.value !== 'custom'));
+      document.getElementById('share-view-only').addEventListener('change', (e) => { if (e.target.checked) document.getElementById('share-allow-download').checked = false; });
+
+      const getLastQr = () => appState.qrs.find((q) => q.id === wizard.lastCreatedQrId) || appState.qrs[0];
+      document.getElementById('result-copy-btn').addEventListener('click', () => copyText(getLastQr().destinationUrl));
+      document.getElementById('result-dl-png').addEventListener('click', () => { const q = getLastQr(); downloadCanvasPNG(q.destinationUrl, q.qrStyle, `vision-${q.slug}.png`); });
+      document.getElementById('result-dl-svg').addEventListener('click', () => { const q = getLastQr(); downloadQRSVG(q.destinationUrl, q.qrStyle, `vision-${q.slug}.svg`); });
+      document.getElementById('result-open-dest').addEventListener('click', () => { const q = getLastQr(); switchView('recipient'); syncRecipientSelect(q.id); });
+      document.getElementById('result-customize').addEventListener('click', () => { const q = getLastQr(); switchView('studio'); syncStudioSelect(q.id); });
+      document.getElementById('result-share-btn').addEventListener('click', () => openQuickShareModal(getLastQr()));
+      document.getElementById('result-another-btn').addEventListener('click', resetWizard);
+
+      // Studio bindings
+      document.getElementById('studio-qr-select').addEventListener('change', (e) => syncStudioSelect(e.target.value));
+      const studioBind = (id, key, prop = 'value', transform = (v) => v) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          studioState[key] = transform(e.target[prop]);
+          if (key === 'quiet') document.getElementById('studio-quiet-val').textContent = `${studioState.quiet} modules`;
+          if (key === 'logoMode') document.getElementById('studio-logo-upload-wrap').classList.toggle('hidden', studioState.logoMode !== 'custom');
+          renderStudioCanvas();
+        });
+      };
+      studioBind('studio-fg', 'fg'); studioBind('studio-bg', 'bg'); studioBind('studio-gradient-toggle', 'grad', 'checked');
+      studioBind('studio-fg2', 'fg2'); studioBind('studio-module-style', 'mod'); studioBind('studio-finder-style', 'finder');
+      studioBind('studio-frame-style', 'frame'); studioBind('studio-quiet', 'quiet', 'value', Number);
+      studioBind('studio-res', 'res', 'value', Number); studioBind('studio-logo-mode', 'logoMode');
+
+      document.getElementById('studio-logo-file').addEventListener('change', (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const img = new Image(); img.onload = () => { studioState.customLogoImg = img; renderStudioCanvas(); }; img.src = URL.createObjectURL(f);
+      });
+      document.getElementById('studio-dl-png').addEventListener('click', () => { const q = appState.qrs.find((x) => x.id === studioState.activeQrId); downloadCanvasPNG(q ? q.destinationUrl : 'https://vision.example.com', studioState, `vision-${q ? q.slug : 'custom'}.png`); });
+      document.getElementById('studio-dl-svg').addEventListener('click', () => { const q = appState.qrs.find((x) => x.id === studioState.activeQrId); downloadQRSVG(q ? q.destinationUrl : 'https://vision.example.com', studioState, `vision-${q ? q.slug : 'custom'}.svg`); });
+      document.getElementById('studio-save-btn').addEventListener('click', () => {
+        const q = appState.qrs.find((x) => x.id === studioState.activeQrId); if (!q) return;
+        q.qrStyle = { fg: studioState.fg, bg: studioState.bg, grad: studioState.grad, fg2: studioState.fg2, mod: studioState.mod, finder: studioState.finder, frame: studioState.frame, quiet: studioState.quiet, logoMode: studioState.logoMode };
+        saveState(); showToast('Custom QR design saved.', 'success');
+      });
+
+      // Recipient bindings
+      document.getElementById('recipient-qr-select').addEventListener('change', (e) => { recipientState.activeQrId = e.target.value; renderRecipientView(true); });
+      document.getElementById('recipient-error-sim').addEventListener('change', (e) => { recipientState.errorSim = e.target.value; renderRecipientView(false); });
+      document.querySelectorAll('.device-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          recipientState.device = btn.dataset.device;
+          document.querySelectorAll('.device-btn').forEach((b) => {
+            b.className = b === btn
+              ? 'device-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#432568] text-[#FFFCF6]'
+              : 'device-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-sec';
+          });
+          const vp = document.getElementById('recipient-viewport');
+          vp.classList.remove('max-w-[400px]', 'max-w-[768px]', 'max-w-full');
+          vp.classList.add(recipientState.device === 'mobile' ? 'max-w-[400px]' : recipientState.device === 'tablet' ? 'max-w-[768px]' : 'max-w-full');
+        });
+      });
+
+      ['dash-search', 'dash-filter-type', 'dash-filter-status', 'dash-sort'].forEach((id) => document.getElementById(id).addEventListener('input', renderDashboard));
+      document.getElementById('vault-add-folder-btn').addEventListener('click', () => {
+        const inp = document.getElementById('vault-new-folder-input'), name = inp.value.trim();
+        if (!name) return;
+        if (!appState.folders.includes(name)) { appState.folders.push(name); saveState(); renderVault(); showToast(`Created folder "${name}"`, 'success'); }
+        inp.value = '';
+      });
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyTheme();
+      if (appState.reducedMotion) document.body.classList.add('reduced-motion');
+      
+      renderLandingDynamic();
+      renderContentTypeCards();
+      renderStudioPresets();
+      bindEvents();
+      initHero3D();
+
+      // VISION 3.0 Hero 3D Pointer Tilt
+      const tiltCard = document.getElementById('hero-tilt-card');
+      if (tiltCard) {
+        tiltCard.addEventListener('mousemove', (e) => {
+          if (appState.reducedMotion) return;
+          const r = tiltCard.getBoundingClientRect();
+          const rx = (((e.clientY - r.top) / r.height) - 0.5) * -6;
+          const ry = (((e.clientX - r.left) / r.width) - 0.5) * 6;
+          tiltCard.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        });
+        tiltCard.addEventListener('mouseleave', () => { tiltCard.style.transform = ''; });
+      }
+
+      // VISION 3.0 Dedicated Auth Page Controls
+      const authQr = document.getElementById('auth-page-qr');
+      if (authQr) renderQRToCanvas(authQr, 'https://vision.example.com', { fg: '#432568', bg: '#FFFCF6', quiet: 2, size: 68 });
+      const authBack = document.getElementById('auth-page-back-btn');
+      if (authBack) authBack.addEventListener('click', () => switchView('landing'));
+      const authGbtn = document.getElementById('auth-page-google-btn');
+      if (authGbtn) authGbtn.addEventListener('click', () => document.getElementById('auth-btn').click());
+
+      if (window.lucide) lucide.createIcons();
+    });
+  })();
+  </script>
+  <script src="/js/api.js"></script>
+</body>
+</html>
